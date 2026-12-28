@@ -1,6 +1,6 @@
 # 여울 · Yeoul
 
-**[여울 소개 페이지 ↗](https://yeoul-ochre.vercel.app/)** · [마을 둘러보기](https://yeoul-ochre.vercel.app/#look) · [시작하기](#시작하기) · [자주 묻는 질문](https://yeoul-ochre.vercel.app/#faq)
+**[여울 소개 페이지 ↗](https://yeoul-ochre.vercel.app/)** · [최신 릴리스 다운로드](https://github.com/devjin0617/yeoul/releases/latest) · [마을 둘러보기](https://yeoul-ochre.vercel.app/#look) · [시작하기](#시작하기) · [자주 묻는 질문](https://yeoul-ochre.vercel.app/#faq)
 
 두 주민이 작은 정착지에서 첫날을 시작합니다. 식량과 물을 구하고, 다른 지역을 탐험하고, 가족과 마을을 이룹니다. 주민의 필요와 선택에 따라 연구와 제도가 생깁니다. 모든 주민이 세상을 떠나면 그 세계의 시간도 멈춥니다.
 
@@ -52,3 +52,11 @@ npm start
 ## 검증
 
 `npm test`로 생존, 가족 관계, 지침서, 연구, 기도 및 대표 편지의 회귀 테스트를 실행합니다. 실제 Codex 호출 없이 임시 폴더와 메모리 데이터베이스를 사용합니다.
+
+## 버전과 업데이트
+
+[GitHub Releases](https://github.com/devjin0617/yeoul/releases)에서 버전별 변경 사항과 저장 데이터 호환성을 확인하고 원하는 버전의 소스 코드를 받을 수 있습니다. 업데이트 전에는 서버를 종료하고 기존 폴더를 백업하세요.
+
+공개판은 시맨틱 버전 규칙을 따릅니다. 예를 들어 `v5.0.0`에서 오류를 수정하면 `v5.0.1`, 호환되는 기능을 추가하면 `v5.1.0`, 기존 사용 방식과 호환되지 않는 변경은 `v6.0.0`으로 올립니다.
+
+배포할 때는 `package.json`의 버전을 올리고 같은 버전의 `releases/vX.Y.Z.md`에 변경 사항을 작성합니다. 두 파일을 함께 `main`에 반영하면 [GitHub Actions](https://github.com/devjin0617/yeoul/actions/workflows/release.yml)가 테스트를 통과한 커밋으로 태그와 릴리스를 만듭니다. 기존 릴리스는 유지합니다.

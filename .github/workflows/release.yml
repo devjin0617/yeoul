@@ -1,0 +1,78 @@
+name: Publish Yeoul release
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - package.json
+      - 'releases/v*.md'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    if: github.ref == 'refs/heads/main' && github.repository == 'devjin0617/yeoul'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      tag: ${{ steps.version.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - name: Check version and release notes
+        id: version
+        shell: bash
+        run: |
+          set -euo pipefail
+          tag=$(node -p '"v" + require("./package.json").version')
+          [[ "$tag" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]] || {
+            echo "::error::Expected a stable version such as 5.1.0"
+            exit 1
+          }
+          grep -q '[^[:space:]]' "releases/$tag.md"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+      - run: npm test
+
+  publish:
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    concurrency:
+      group: release-${{ needs.test.outputs.tag }}
+      cancel-in-progress: false
+    steps:
+      - name: Publish the tested commit once
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ needs.test.outputs.tag }}
+        run: |
+          set -euo pipefail
+          releases=$(gh api --paginate "repos/$GH_REPO/releases" --jq '.[].tag_name')
+          if grep -Fxq "$TAG" <<< "$releases"; then
+            echo "$TAG already exists. Skipping."
+            exit 0
+          fi
+          tags=$(gh api --paginate "repos/$GH_REPO/tags" --jq '.[].name')
+          if grep -Fxq "$TAG" <<< "$tags"; then
+            echo "::error::Tag $TAG already exists without a release. Check its commit first."
+            exit 1
+          fi
+          latest=$(sort -V <<< "$releases" | tail -1)
+          if [[ -n "$latest" && "$(printf '%s\n' "$TAG" "$latest" | sort -V | tail -1)" != "$TAG" ]]; then
+            echo "::error::Version must be newer than $latest"
+            exit 1
+          fi
+          gh api -H 'Accept: application/vnd.github.raw+json' \
+            "repos/$GH_REPO/contents/releases/$TAG.md?ref=$GITHUB_SHA" > notes.md
+          grep -q '[^[:space:]]' notes.md
+          gh release create "$TAG" --target "$GITHUB_SHA" --title "여울 $TAG" --notes-file notes.md --latest
