@@ -272,3 +272,112 @@ $('copy').onclick=async()=>{
  }
  setTimeout(()=>$('copy').textContent='명령어 복사',2500)
 }
+
+// A fresh 30-year offline run of the public v5.0.0 engine. Times are elapsed.
+const chapters=[
+ ['두 사람','첫날 아침','첫 집이 생기기 전,','개울을 찾았어요','아침 6시, 은하가 개울에서 송사리 아홉 마리를 발견했습니다. 한 시간 뒤 시온이 오두막을 완성했어요.'],
+ ['첫 거점','정착 5일째','호숫가에서 온','첫 번째 식수','은하는 호숫가에 첫 거점을 세웠어요. 이튿날 아침, 마을 창고에 그곳에서 보낸 식수가 도착했습니다.'],
+ ['다섯 건물','첫해가 끝날 무렵','텃밭과 저수조,','공방과 서고까지','오두막에서 시작해 텃밭과 저수조를 지었어요. 시온이 공방을 완성한 뒤 은하가 서고를 지었습니다.'],
+ ['첫아이','정착 94일 후','두 사람의 집에','하늘이 태어났어요','개울을 발견한 지 두 해가 채 되기 전, 은하와 시온 사이에 첫아이가 태어났습니다. 이제 마을 주민은 셋이에요.'],
+ ['마을 회관','정착 19년 후','오래 기다린 회관,','어른이 된 하늘','서고를 지은 지 19년여 만에 은하가 마을 회관을 완성했어요. 아홉 날이 채 지나기 전에 하늘도 성인이 됐습니다.'],
+ ['세 번째 세대','정착 28년 후','아기였던 하늘이','부모가 됐어요','마을에서 처음 태어난 하늘이 이제 이슬의 부모가 됐습니다. 이슬과 함께 세 세대가 한 마을에 살게 됐어요.'],
+ ['30년의 기록','30년 관찰 종료','두 사람이던 마을,','이제 여덟 명입니다','여섯 아이가 태어나는 동안 주민들은 지침서를 128번 읽고 덧글 49편을 남겼어요. 이들의 이야기는 아직 끝나지 않았습니다.']
+]
+function renderStory(target){
+ const [,when,first,second,body]=chapters[page]
+ target.classList.toggle('light',page%2===1)
+ target.dataset.page=page+1
+ target.innerHTML='<span><b>✚　여울　/　강가의 첫 30년<span class="stamp"></span></b><strong></strong><span class="caption"></span><small>여울 문명 기록<span class="stamp"></span></small></span><canvas width="256" height="125" aria-hidden="true"></canvas>'
+ target.querySelector('b .stamp').textContent='0'+(page+1)+' / 07'
+ const title=target.querySelector('strong'),accent=document.createElement('em')
+ accent.textContent=second
+ title.append(first+'\n',accent)
+ target.querySelector('.caption').textContent=body
+ target.querySelector('small .stamp').textContent=when
+ const saved=[ctx,mode,seed,pal]
+ ctx=target.querySelector('canvas').getContext('2d')
+ mode=[0,1,0,2,1,0,1][page];pal=skies[mode];seed=73+page*42
+ sky(256,83,186,34,15)
+ for(let j=0;j<3;j++)mountains(256,47+j*10,j)
+ R(0,72,256,53,pal[6])
+ for(let j=0;j<280;j++)R(rand()*256,72+rand()*53,1+rand()*8,1,j%3?pal[7]:pal[6])
+ const water=page<2
+ if(water){
+  for(let j=0;j<125;j++)R(0,74+j,75+j*1.35+Math.sin(j*.2)*7,1,pal[9])
+  if(page===1){
+   home(56,87,1.14)
+   R(95,94,87,5,ink)
+   for(let x=96;x<180;x+=8)R(x,92,6,5,'#bc7844')
+   for(const x of [125,171])R(x,92,4,17,ink)
+  }else{
+   for(let j=0;j<9;j++){
+    const x=143+j%3*36+rand()*11,y=81+Math.floor(j/3)*15+rand()*6
+    R(x,y,9,3,ink);R(x+9,y-1,3,5,'#f39049');R(x+1,y,5,1,cream)
+   }
+  }
+  person(page===0?92:139,100,2.35,'#d25339',1)
+ }else{
+  meadow(256,84,125)
+  if(page===2||page>=4){
+   home(45,87,.92);home(200,90,.86)
+   for(let j=0;j<3;j++)R(24,99+j*6,50,4,'#945530')
+   for(let j=0;j<15;j++)R(26+j%5*10,96+Math.floor(j/5)*6,6,4,'#b3da51')
+   if(page>=4)home(129,90,1.37)
+  }else home(62,98,1.43)
+  const people=[
+   [],[],[[112,2.1],[147,2.2]],[[111,2.4],[141,1],[165,2.4]],
+   [[88,2],[116,2],[148,2],[171,1.3],[191,1]],
+   [[96,2.1],[120,1],[142,2.2]],
+   [[47,2.1],[72,2.1],[97,2],[118,1.95],[141,1.8],[163,1.45],[183,1.25],[202,.9]]
+  ][page]
+  people.forEach(([x,s],k)=>person(x,109+k%2*6,s,['#d55737','#2b9599','#ce7835','#735fa4'][k%4],k<people.length/2?1:-1))
+ }
+ pine(10,106,73);pine(241,93,59);pine(255,111,84)
+ ;[ctx,mode,seed,pal]=saved
+}
+const reader=$('reader'),card=$('card'),large=$('fullcard')
+let page=0
+const marks=chapters.map(([name],i)=>{
+ const b=document.createElement('button')
+ b.setAttribute('aria-label',(i+1)+'장 '+name)
+ b.title=name
+ b.onclick=()=>turn(i)
+ $('chapters').append(b)
+ return b
+})
+function turn(i){
+ page=(i+chapters.length)%chapters.length
+ const [title]=chapters[page]
+ renderStory(card)
+ if(reader.open)renderStory(large)
+ $('part').textContent=String(page+1).padStart(2,'0')+' / 07　'+title
+ marks.forEach((b,k)=>b.setAttribute('aria-current',k===page))
+}
+turn(0)
+$('enlarge').onclick=()=>{
+ renderStory(large)
+ reader.showModal()
+}
+$('closeReader').onclick=()=>reader.close()
+reader.onclick=e=>{if(e.target===reader)reader.close()}
+document.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>turn(page+Number(b.dataset.step)))
+$('story').onkeydown=e=>{
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+  e.preventDefault()
+  turn(page+(e.key==='ArrowLeft'?-1:1))
+  if(marks.includes(e.target))marks[page].focus()
+ }
+}
+for(const img of [card,large]){
+ let start
+ img.ontouchstart=e=>{start=e.touches.length===1?e.touches[0]:null}
+ img.ontouchend=e=>{
+  if(!start)return
+  const dx=e.changedTouches[0].clientX-start.clientX,dy=e.changedTouches[0].clientY-start.clientY
+  start=null
+  if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.5){
+   if(e.cancelable)e.preventDefault()
+   turn(page+(dx<0?1:-1))
+  }
+ }
+}

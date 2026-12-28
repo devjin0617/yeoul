@@ -1,6 +1,6 @@
 {
   "name": "yeoul",
-  "version": "5.0.0",
+  "version": "5.1.0",
   "private": true,
   "description": "두 주민에서 시작하는 로컬 AI 문명 시뮬레이션",
   "engines": {"node": ">=22.13.0"},
