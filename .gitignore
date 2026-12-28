@@ -1,0 +1,37 @@
+# Local state, generated worlds and reports
+*.sqlite*
+*.db*
+*.log
+*.bak
+*.zip
+*.pdf
+*.png
+archive/
+output/
+branches/
+backups/
+maintenance/
+world-extensions/
+*.command
+# Secrets and machine configuration
+.env
+.env.*
+*.pem
+*.crt
+*.key
+*.p12
+*.pfx
+*.cer
+*.token
+password*
+credentials*
+secrets*
+tls/
+.codex/
+.ssh/
+.npmrc
+# Dependencies and editors
+node_modules/
+.DS_Store
+.vscode/
+.idea/

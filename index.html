@@ -1,0 +1,1087 @@
+<!doctype html><html lang=ko><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>여울 5 · 문명 관측소</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1120px;padding:0 5% 50px;background:#f5f4ed;color:#203e36;font:15px/1.6 system-ui}header,nav,.row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}header{padding:22px 0;border-bottom:1px solid #ced5c9;justify-content:space-between}strong{font-size:21px;letter-spacing:-1px}a{color:#206551;text-underline-offset:6px}nav a{text-decoration:none;font-weight:600}nav a.on{border-bottom:2px solid}h1{font-size:30px;letter-spacing:-1.5px;margin:25px 0 15px}h2{font-size:17px;margin:0 0 12px}small,label{color:#566e63;font-size:13px}button,select{background:white;border:1px solid #cbd4c8;border-radius:9px;padding:9px;color:inherit;font:inherit;cursor:pointer}button{background:#225747;color:white;padding:9px 18px}section,article{background:#fffefa;border:1px solid #dde0d6;border-radius:17px;padding:18px;margin:12px 0}.grid{display:grid;grid-template-columns:1.65fr 1fr;gap:15px}article{margin:0 0 10px}b{font-weight:650}.row{justify-content:space-between}.stats{display:grid;grid-template-columns:repeat(4,1fr);text-align:center}.stats b{display:block;font:600 23px system-ui}canvas{width:100%;border-radius:16px;image-rendering:pixelated}progress{accent-color:#358568;width:100%;height:9px}.entry{padding:12px 0;border-top:1px solid #e3e5dd;overflow-wrap:anywhere}.entry small{display:block;margin-bottom:3px}em{font-style:normal;color:#99522d}#error{color:#b34d28}[hidden]{display:none!important}@media(max-width:750px){.grid{display:block}h1{font-size:23px}section{padding:13px}.row{gap:8px}}
+button[aria-pressed=false]{background:#fff;color:#205243}#altar button{margin-top:7px;font-size:12px;padding:4px 10px}#altar{border-top:4px solid #b68138}#wishes div{margin:6px 0}#closeWide{display:none}#local.big{position:fixed;inset:0;margin:auto!important;z-index:10;max-width:1200px;max-height:100vh;overflow:auto}#local.big #closeWide{display:block;float:right}#local.big canvas{max-height:73vh;object-fit:contain}#local canvas{image-rendering:auto}#local.big canvas{image-rendering:pixelated}#local{margin-bottom:14px}#labArchive,#experiments{overflow-wrap:anywhere}#communities{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}#communities article{border-top:4px solid #367563}#communities small{display:block;margin:7px 0}#letters{background:#f5f4ea;border-left:4px solid #34725c;margin:16px 0;padding:16px;overflow-wrap:anywhere}#letters textarea{box-sizing:border-box;width:100%;background:#fffef8;border:1px solid #97afa0;border-radius:9px;padding:12px;font:inherit;margin:9px 0;resize:vertical}#letters article{margin:10px 0}#letters blockquote{white-space:pre-wrap;border-left:3px solid #c39655;padding:8px 12px;margin:10px 0;color:#704517}#letters button:disabled{opacity:.55}#letters small{line-height:1.6}#directives{background:#f6f5eb;border-top:4px solid #ab7439;padding:20px;overflow-wrap:anywhere}#directives textarea{box-sizing:border-box;width:100%;padding:12px;border:1px solid #93a9a1;border-radius:9px;font:inherit}#directives blockquote{white-space:pre-wrap;margin:12px 0;border-left:3px solid #b68138;padding:6px 12px}#directives article{margin:12px 0}#directives pre{white-space:pre-wrap}#directives button:disabled{opacity:.5}
+.labArt{float:right;width:clamp(108px,26%,185px);padding:0 0 5px;margin:2px 0 10px 12px;font:600 12px/1.5 system-ui;overflow:hidden}
+.labArt svg,.artDetail svg{display:block;width:100%;margin-bottom:5px}
+.labArt:hover{background:#336f57}
+.artDetail{width:min(92vw,500px);border:none;border-radius:16px;color:inherit;background:#fffefa;overflow-wrap:anywhere}
+.artDetail::backdrop{background:#102f29aa}
+@media(max-width:540px){.labArt{font-size:10px;width:105px}}
+.grid>*,#directory,#profile,#people article{min-width:0;overflow-wrap:anywhere}
+#directory{margin-top:0;border-top:4px solid #32715f}
+#directory h2{margin:0}#directory .row,.pages{gap:6px}
+#directory button,.pages button,#here button,#wishes button{font-size:13px;padding:6px 9px}
+#directory select,#lookup,#townPick{min-width:0;max-width:100%;font:14px system-ui;padding:9px;background:white;color:inherit;border:1px solid #cbd4c8;border-radius:8px}
+#lookup{width:0;flex:1}#selectors{margin-top:6px}#selectors select{flex:1;width:0}
+#segments{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:14px}
+#segments button{padding:7px 1px}#segments b{display:block;font-size:18px}
+#agebar{height:5px;border-radius:6px;display:flex;overflow:hidden;margin:7px 0 16px}
+.pages{display:flex;align-items:center;justify-content:space-between;margin:12px 0}
+.pages button:disabled{opacity:.38;cursor:default}
+#roster button{display:grid;width:100%;grid-template-columns:minmax(0,1fr) auto;text-align:left;align-items:center;gap:4px 8px;border:0;border-top:1px solid #e1e7df;border-radius:0;padding:9px;background:transparent;color:#214c41}
+#roster button:is(:hover,[aria-pressed=true]){background:#e6f3e9;border-radius:8px}
+#roster small{grid-column:1/-1;font-size:12px}
+#profile{margin-top:14px;scroll-margin-top:15px}#profile article{margin:10px 0;padding:12px;background:#f5f8f3}
+#here,#wishes{display:flex;flex-wrap:wrap;gap:5px;margin:10px 0}
+#here button,#wishes button{background:#ebf3ee;color:#255548}
+#place{max-width:100%}#local label{max-width:100%}
+@media(max-width:750px){.grid{display:flex;flex-direction:column}.grid>div{display:contents}#local{order:-3}#stock{order:-1;margin:0}#local+small{order:-2}#directory{order:0}.grid>div>section:not(#directory,#local,#stock){order:1}}
+#delegates{margin:12px 0;padding:12px;background:#fffdf6;border-radius:10px}
+#delegates summary{cursor:pointer;font-weight:650}
+#delegateList div{padding:6px 0;border-top:1px solid #dfe6db;font-size:14px}
+#letters blockquote{margin:12px 0;padding:12px;background:#f3f5ef;white-space:pre-wrap}
+#letters select{max-width:100%}#letters .entry small{white-space:normal}
+</style>
+<header><strong>◈ 여울 5 <small>문명 관측소</small></strong><nav><a href="/history">세대와 역사</a><a href="/">실시간 관찰</a><a href="/reports">보고일지</a><a href="/reports#society">사회</a><a href="/research">주민 연구소</a></nav><!--connections--></header><div id=error role=alert></div>
+<main id=home hidden><h1 id=clock></h1>
+<section class=row><button id=pause></button><small id=setup>첫 주민 2명 · 외부 이주 없음</small><label>속도 <select id=speed><option value=1>1× · 하루 4분</option><option value=2>2× · 2분</option><option value=5>5× · 48초</option><option value=10>10× · 24초</option><option value=15>15× · 16초</option><option value=20>20× · 12초</option><option value=30>30× · 8초</option><option value=40>40× · 6초</option><option value=60>60× · 4초</option><option value=120>120× · 2초</option><option value=240>240× · 1초</option><option value=480>480× · 1년 24초</option><option value=960>960× · 1년 12초</option><option value=1440>1,440× · 1년 8초</option><option value=2880>2,880× · 1년 4초</option><option value=5760>5,760× · 1년 2초</option><option value=11520>11,520× · 1년 1초</option></select></label><small>경과 시간 기준 · 1개월은 4일, 1년은 48일입니다. 고속에서는 기록과 Codex 요청이 더 빠르게 쌓일 수 있습니다.</small>
+<label>자율성 <select id=auto><option value=0>규칙만</option><option value=1>균형</option><option value=2>탐색 중심</option></select></label></section>
+<section style="border-left:5px solid #428675"><div class=row><b>세대 전망</b><a href="/history#yeoul5">가계도와 가족 계획 ↗</a></div><p id=outlook></p><small id=signals></small></section>
+<section><div class=row><h2>탐험 지도</h2><small id=legend></small></div>
+<canvas id=chart style="display:block;height:clamp(270px,43vh,430px);touch-action:none;cursor:grab;background:#183c40;image-rendering:auto" aria-label="탐험 지도"></canvas>
+<div class=row style="margin:10px 0"><div><button id=zout aria-label="축소">−</button> <button id=zin aria-label="확대">＋</button> <button id=fit>전체</button> <button id=origin>마을</button></div><small>끌어서 이동 · 지역을 눌러 관찰 · ? 미지 · ⚑ 거점 · ◆ 마을</small></div><div id=detail></div></section>
+<div class=grid><div><section id=local style="margin-top:0;scroll-margin-top:12px">
+<div class=row><label>지역 보기 <select id=place aria-label="발견 지역"></select></label><button id=backHome hidden>마을로 돌아가기</button></div>
+<button id=closeWide>닫기 ×</button><h2 id=area style="margin-top:14px"></h2><canvas width=640 height=360 id=map></canvas><canvas id=scene width=640 height=360 hidden aria-label="지역 풍경"></canvas>
+<b id=inventory></b><div id=here></div><div class=row><small id=found></small><a id=journalLink href=/reports>보고일지 ↗</a></div></section><small>여울 마을 공동 자원</small><section class=stats id=stock></section><section><div class=row><h2>주민의 삶</h2><button id=wide>풍경 크게 보기</button></div><small id=ages></small><div id=memories></div><div id=graves></div><a href="/reports#health">건강 일지 ↗</a> · <a href="/reports#talk">대화 기록 ↗</a> · <a href="/reports#life">추모 기록 ↗</a></section><section id=altar><div class=row><h2>✦ 소망의 제단</h2><small id=altarSummary></small></div>
+<small>17시 기도와 속마음 · 18시 소망 심사</small><div id=wishes style="font-size:13px;margin:12px 0"></div>
+<section id=letters>
+<div class=row style="background:#fff1cf;padding:16px;border-left:5px solid #95642c;margin-bottom:18px"><b>제단의 책 · 여울 지침서</b><small id=bookCount></small><a href="/book">책 펼치기 ↗</a></div><div class=row><h2>제단 편지</h2><a href="/reports#directives">시스템 주입 ↗</a><a href="/reports#letters" id=allLetters>전체 대화 ↗</a></div>
+<details id=delegates><summary id=delegateCount>마을별 편지 대표 확인 중</summary>
+<small>주민이 사는 마을마다 한 명이 답합니다. 마을이 선출한 대표를 우선하고, 없으면 주민 간 신뢰와 중재·기록 역할을 고려해 성인을 선정합니다. 성인이 없는 마을에서는 최연장자가 대신합니다.</small>
+<div id=delegateNav></div><div id=delegateList></div></details>
+<label for=letterText>각 마을의 제단 편지 대표에게</label>
+<textarea id=letterText maxlength=500 rows=3 placeholder="요즘 마을에서 가장 바꾸고 싶은 것은 무엇인가요?"></textarea>
+<div class=row><button id=letterSend>마을 대표에게 보내기</button><small id=letterCount>0 / 500</small></div>
+<small>보내는 시점의 대표와 마을 사정을 Codex에 전달합니다. 개인정보나 비밀번호는 적지 마세요. 대표는 각자 의견을 답하고 최대 열흘 동안 고민하며 행동을 바꿀 수 있습니다. 편지는 대표에게만 전달됩니다.</small>
+<p role=status id=letterStatus></p><div id=lettersList></div>
+<div class=row><button hidden id=letterFirst>최신 편지</button><button hidden id=letterMore>이전 편지</button></div>
+</section>
+<div id=altarRules></div><div class=row style="margin-top:14px"><a href="/reports#altar">제단 기록 ↗</a><a href="/reports#prayers">기도와 속마음 ↗</a><a href="/reports#requests">기도 체크리스트 ↗</a></div></section><section id=build></section></div>
+<div><section id=directory>
+<div class=row><h2>주민 한눈에 보기</h2><small id=headcount></small></div>
+<div id=segments></div>
+<div id=agebar aria-hidden=true></div>
+<div class=row><input type=search id=lookup placeholder="이름 · 역할 · 주민 번호" aria-label="주민 검색"><button id=clearPeople>초기화</button></div>
+<div class=row id=selectors>
+<select id=town aria-label="거주 마을"></select><select id=activity aria-label="활동"></select>
+</div>
+<div id=rosterNav></div>
+<div id=roster></div>
+<small id=pickHint>주민을 선택하면 기억, 가족, 건강, 본능과 소망을 볼 수 있습니다.</small>
+<div id=profile hidden><div class=row><b>주민 상세</b><button id=unpin>닫기 ×</button></div><div id=people></div></div>
+</section>
+<section id=ritual></section></div></div>
+<section><div class=row><h2>최근 소식</h2><a href=/reports>전체 기록 ↗</a></div><div id=news></div></section></main>
+<main id=report hidden><section id=directives hidden>
+<h1>시스템 주입</h1>
+<p>제단 편지는 주민이 스스로 판단합니다. 여기서 적용한 내용은 주민의 기억이나 세계 규칙에 반영됩니다.</p>
+<div class=row><label>적용 방식 <select id=dKind><option value=memory>주민 기억·행동</option><option value=system>시스템 규칙 개발</option></select></label>
+<label id=dWho>수신자 <select id=dTarget><option value=0>현재 주민 전체</option></select></label>
+<label id=dWhich>우선 행동 <select id=dAct><option value=-1>기억만 주입</option><option value=0>채집</option><option value=1>물 긷기</option><option value=2>벌목</option><option value=4>휴식</option><option value=5>기록</option></select></label>
+<label id=dWhat hidden>개선 목표 <select id=dEffect><option value=water>식수</option><option value=food>식량</option><option value=wood>목재</option><option value=energy>기력</option><option value=forest>숲</option><option value=plants>식생</option><option value=animals>동물</option><option value=morale>사기</option><option value=learning>기술 전승</option><option value=care>간호</option><option value=trust>신뢰</option><option value=relief>공동 육아</option><option value=commons>공동 비축</option></select></label></div>
+<p id=dHelp></p>
+<textarea id=dText aria-label="주입 내용" maxlength=500 rows=4></textarea>
+<small>최대 500자 · 내용은 기록되고 Codex에 전달될 수 있습니다. 비밀번호나 개인정보는 적지 마세요.</small>
+<p id=dPreview></p>
+<div class=row><button id=dSend></button><a href="/reports#letters">제단 편지</a><a href="/research">주민 연구소</a></div>
+<p role=status id=dResult></p><h2>적용 기록</h2>
+<div id=dRows></div><button id=dFirst hidden>최신 기록</button> <button id=dMore hidden>이전 기록</button>
+</section>
+<div id=community hidden><h1>마을과 사람들</h1><p id=socialTotal></p><select id=townPick aria-label="마을 선택"></select><div id=townNav></div><div id=communities></div><small>개인 보관, 교역, 대표 선출, 문화와 신앙은 주민이 선택한 경우에만 표시합니다. 비공개 기도는 포함되지 않습니다.</small></div><h1>보고일지</h1><div style="margin-bottom:15px"><a href="/reports#letters">제단 편지</a> · <a href="/reports#directives">시스템 주입</a> · <button id=general>일반 보고</button> <button id=personal>기도와 속마음</button> <button id=requests>기도 체크리스트</button></div><p id=privateInfo hidden>관찰자 전용 · 주민 사이에 공유되지 않습니다.</p><div class=row><select id=person hidden aria-label="주민 선택"></select><select id=filter><option value="">주요 기록 전체</option><option>하루</option><option value=health>건강 전체</option><option>질병</option><option>통증</option><option>사고</option><option>간호</option><option>회복</option><option>사건</option><option>의식</option><option>지식</option><option>회의</option><option>탐험</option><option>개척</option><option>생태</option><option value=society>사회 전체</option><option>소유</option><option>거래</option><option>갈등</option><option>화해</option><option>독립</option><option>정치</option><option>문화</option><option>신앙</option><option>발명</option><option>제약</option><option>제도</option><option>세대 전망</option><option>대화</option><option>전승</option><option>협력</option><option>추모</option><option>제단</option><option>규칙</option><option>세대</option><option>행동</option></select><button id=refresh>최신 기록</button></div><section id=list></section><button id=more>이전 기록 보기</button></main>
+<main hidden id=research>
+<h1>주민 연구소</h1><section><h2>세계 운영</h2><div class=row>
+<label>새 기도 <select id=prayers><option value=1>안전 범위 자동 승인</option><option value=0>직접 승인</option></select></label>
+<label>신규 시스템 <select id=modules><option value=1>개발 및 실행</option><option value=0>모듈 정지</option></select></label>
+<label>이주민 <select id=visitors disabled><option value=0>받지 않음</option></select></label></div>
+<small>이전 미승인 건은 유지합니다. 가족 결정과 권한 변경은 자동 승인 대상에서 제외합니다. 새 모듈은 외부 연결 없이 독립 시험 후 실행합니다.</small></section>
+<p>주민은 매일 16시에 마을과 서식지를 관찰합니다. 새 과제를 정할 때 최근 7일의 부족과 잉여, 변화 폭을 살피고, 오래 기다린 과제에 우선순위를 더합니다.</p>
+<section>
+<div class=row><h2>자율 연구 설정</h2><button id=labStop>연구 정지</button></div>
+<div class=row>
+<label>운영 <select id=mode><option value=0>정지</option><option value=1>과제 발견만</option><option value=2>자동 개발 및 시험</option></select></label>
+<label>일상 자율성 <select id=labAuto><option value=0>규칙만</option><option value=1>균형</option><option value=2>탐색 중심</option></select></label>
+<label>세계 속도 <select id=labSpeed><option value=1>1× · 하루 4분</option><option value=2>2× · 2분</option><option value=5>5× · 48초</option><option value=10>10× · 24초</option><option value=15>15× · 16초</option><option value=20>20× · 12초</option><option value=30>30× · 8초</option><option value=40>40× · 6초</option><option value=60>60× · 4초</option><option value=120>120× · 2초</option><option value=240>240× · 1초</option><option value=480>480× · 1년 24초</option><option value=960>960× · 1년 12초</option><option value=1440>1,440× · 1년 8초</option><option value=2880>2,880× · 1년 4초</option><option value=5760>5,760× · 1년 2초</option><option value=11520>11,520× · 1년 1초</option></select></label><small>경과 시간 기준 · 1개월은 4일, 1년은 48일입니다. 고속에서는 기록과 Codex 요청이 더 빠르게 쌓일 수 있습니다.</small></div>
+<div class=row style="margin:16px 0">
+<label>탐험 최소 간격 <select id=field><option value=0>자율성에 맞춤</option><option value=10>10시간</option><option value=20>20시간</option><option value=40>40시간</option></select></label>
+<label>발명 과제 <select id=period><option value=1>매일</option><option value=3>3일마다</option><option value=7>7일마다</option></select></label>
+<label>정오 연구 의식 <select id=study><option value=1>매일</option><option value=3>3일마다</option><option value=7>7일마다</option></select></label></div>
+<small>연구 정지는 이 연구소의 관찰·개발·규칙 효과를 멈춥니다. 기도 처리와 정오 의식까지 멈추려면 실시간 관찰에서 세계를 정지하세요.</small>
+</section>
+<section><h2 id=labTime></h2><div id=labUsage></div><small id=labNext></small><p>실제 효과가 세 번 나면 정착 기술로 옮겨 기록합니다. 적용 수에 따른 신규 개발 제한은 없습니다. 같은 효과의 대안은 순번을 바꿔 하루 한 번만 적용합니다.</p><details><summary>주민들이 새로 제안한 질문</summary><div id=inquiriesNav></div><div id=inquiries></div></details><p>Codex 일일 횟수와 최소 간격 제한 해제 · 동시 1건 · 건당 40초. 사용량과 비용이 증가할 수 있습니다. 계정 제한과 웹 조회 한도는 유지됩니다.</p><a href="/reports#requests">관리자 승인 기도 보기 ↗</a></section>
+<section><div class=row><h2>연구 과제와 버전</h2><select id=labFilter aria-label="상태 선택"><option>전체</option><option>대기</option><option>개발 중</option><option>적용</option><option>보류</option><option>종료</option><option>철회</option></select></div>
+<small>매일 09시에 효과를 확인합니다. 첫해에 효과가 없으면 원인을 검토하고 조건이 맞을 때 다시 시도합니다. 철회 시 이미 발생한 변화는 유지됩니다.</small>
+<div id=experimentsNav></div><div id=experiments></div></section>
+<section><h2>지난 연구 보관함</h2><div id=labArchiveNav></div><div id=labArchive></div><button id=labOlder>이전 버전 불러오기</button></section>
+</main>
+<script>
+const $=id=>document.getElementById(id),journal=location.pathname==='/reports'
+const isLab=location.pathname==='/research'
+document.querySelectorAll('nav a')[1+(isLab?3:location.hash==='#society'?2:+journal)].className='on'
+$(isLab?'research':journal?'report':'home').hidden=false
+function elapsed(days){
+ const y=Math.floor(days/48),m=Math.floor(days%48/4),d=days%4
+ return [y&&y+'년',m&&m+'개월',d&&d+'일'].filter(Boolean).join(' ')||'첫날'
+}
+const time=t=>elapsed(Math.floor(Math.max(0,t)/24))+'  '+String(Math.max(0,t)%24).padStart(2,'0')+':00'
+async function api(url,opt){const r=await fetch(url,opt);if(!r.ok)throw Error();$('error').textContent='';return r.json()}
+function fail(){$('error').textContent='연결을 확인하세요. 마지막으로 받은 기록을 표시합니다.'}
+function entries(el,rows){
+ el.replaceChildren()
+ if(!rows.length)el.textContent='아직 기록이 없습니다.'
+ for(const l of rows){
+ const d=document.createElement('div'),t=document.createElement('small');d.className='entry';t.textContent=time(l.t)+'  ·  '+(l.person?l.person+' · '+l.kind:l.k);d.append(t,document.createTextNode(l.msg))
+ if(l.url?.startsWith('https://ko.wikipedia.org/wiki/')){const a=document.createElement('a');a.href=l.url;a.target='_blank';a.rel='noopener noreferrer';a.textContent='  위키백과 원문 ↗';d.append(a)}
+ el.append(d)
+ }
+}
+const chart=$('chart'),ctx=chart.getContext('2d')
+let view,focus=0,zoom=116,ox=0,oy=0,drag=null,follow=true,seen=0
+const colors=['#bbd596','#679a7c','#8ebdb4','#e6c789','#84c6d8','#c3b294','#93bf84','#77afca','#bcd18a','#d7c39a','#7aac92','#8ecad8','#b4c7d1','#b58164','#447962']
+const icons=['🐇','🐿️','🐸','🐝','🐟','🦌','🐦','🦦','🕊️','🦀','🐦','🦩','🦌','🦎','🐐']
+const species=['토끼','다람쥐','청개구리','뒤영벌','송사리','노루','직박구리','수달','멧비둘기','게','갈매기','홍학','순록','도마뱀','산양']
+function centerAll(){
+ const xs=view.tiles.map(t=>t.x),ys=view.tiles.map(t=>t.y)
+ const x=Math.min(...xs),X=Math.max(...xs),y=Math.min(...ys),Y=Math.max(...ys)
+ ox=(x+X)/2;oy=(y+Y)/2
+ zoom=Math.min(128,chart.clientWidth/(X-x+2),chart.clientHeight/(Y-y+2))
+}
+function atlas(s){
+ view=s.atlas
+ if(follow&&seen!==view.tiles.length){centerAll();focus=chosen}
+ seen=view.tiles.length
+ $('legend').textContent='발견 '+seen+'곳 · 거점 '+view.camps+'곳 · 동물 '+new Set(view.tiles.slice(1).map(t=>t.animal)).size+'종'
+ paint()
+}
+function paint(){
+ if(!view)return
+ const w=chart.clientWidth,h=chart.clientHeight,d=Math.min(2,devicePixelRatio)
+ chart.width=Math.round(w*d);chart.height=Math.round(h*d);ctx.scale(d,d)
+ const z=zoom,x0=w/2-ox*z,y0=h/2-oy*z
+ ctx.fillStyle='#183c40';ctx.fillRect(0,0,w,h)
+ ctx.textAlign='center';ctx.textBaseline='middle'
+ function mark(x,y,txt,size,color='#193732'){
+ ctx.font='600 '+size+'px system-ui';ctx.fillStyle=color;ctx.fillText(txt,x,y)
+ }
+ const lookup=new Map(view.tiles.map((t,i)=>[t.x+','+t.y,i]))
+ for(let a=Math.max(-24,Math.floor(-x0/z));a<=Math.min(24,Math.ceil((w-x0)/z));a++)
+ for(let b=Math.max(-24,Math.floor(-y0/z));b<=Math.min(24,Math.ceil((h-y0)/z));b++){
+ const x=x0+a*z,y=y0+b*z,i=lookup.get(a+','+b),t=view.tiles[i]
+ const edge=!t&&[[1,0],[-1,0],[0,1],[0,-1]].some(([u,v])=>lookup.has((a+u)+','+(b+v)))
+ const j=t?species.indexOf(t.animal):-1
+ ctx.fillStyle=t?(i?colors[j]:'#f6deae'):edge?'#36585a':'#204448'
+ ctx.fillRect(x-z/2+1,y-z/2+1,z-2,z-2)
+ if(!t){if(edge&&z>21)mark(x,y,'?',Math.min(19,z*.36),'#a7c2bc');continue}
+ if(z>26)mark(x,y-(z>62?9:0),i?icons[j]:'🏡',Math.min(38,z*.42))
+ if(z>62)mark(x,y+15,t.land,Math.min(15,z*.16))
+ if(z>100&&i)mark(x,y+35,t.animal+' '+t.animals,11)
+ if(t.village)mark(x,y-z*.23,'◆',Math.max(10,Math.min(z*.38,24)),'#69214c');else if(i&&t.camp)mark(x+z*.29,y-z*.3,'⚑',Math.min(z*.29,22),'#92351f')
+ if(i===focus){ctx.lineWidth=3;ctx.strokeStyle='#fff9e6';ctx.strokeRect(x-z/2+2,y-z/2+2,z-4,z-4)}
+ }
+ const t=view.tiles[focus]
+ $('detail').textContent=focus?t.land+' ('+t.x+', '+t.y+') '+(t.camp?'⚑ 개척 거점':'')+' · '+t.by+' 발견 / '+time(t.t)+' · '+t.animal+' '+t.animals+'마리 · '+t.plant+' '+t.plants+'포기 · '+t.resource+' '+t.supply+'/12':'여울 (0, 0) · 첫 정착지. 물음표는 아직 조사하지 않은 경계입니다.'
+}
+function scale(f){follow=false;zoom=Math.max(8,Math.min(230,zoom*f));paint()}
+$('zin').onclick=()=>scale(1.3);$('zout').onclick=()=>scale(1/1.3)
+$('fit').onclick=()=>{if(view){follow=true;centerAll();paint()}}
+$('origin').onclick=()=>{follow=false;focus=ox=oy=0;zoom=110;visit(0,false)}
+chart.onwheel=e=>{e.preventDefault();scale(e.deltaY>0?.84:1.19)}
+chart.onpointerdown=e=>{chart.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,ox,oy]}
+chart.onpointermove=e=>{
+ if(!drag)return
+ const dx=e.clientX-drag[0],dy=e.clientY-drag[1]
+ if(Math.abs(dx)+Math.abs(dy)<4)return
+ follow=false
+ ox=Math.max(-23,Math.min(23,drag[2]-dx/zoom))
+ oy=Math.max(-23,Math.min(23,drag[3]-dy/zoom));paint()
+}
+chart.onpointercancel=()=>drag=null
+chart.onpointerup=e=>{
+ if(view&&drag&&Math.hypot(e.clientX-drag[0],e.clientY-drag[1])<5){
+ const r=chart.getBoundingClientRect(),x=Math.round(ox+(e.clientX-r.left-r.width/2)/zoom),y=Math.round(oy+(e.clientY-r.top-r.height/2)/zoom)
+ const i=view.tiles.findIndex(t=>t.x===x&&t.y===y)
+ if(i>=0)visit(i)
+ }
+ drag=null
+}
+window.addEventListener('resize',()=>{if(view&&follow)centerAll();paint()})
+
+let live,chosen=0,lastFrame=0
+const place=$('place'),scene=$('scene'),gc=scene.getContext('2d')
+const coords=t=>t.land+' ('+t.x+', '+t.y+')'
+function visit(i,scroll=true){
+ if(!live||!live.atlas.tiles[i])return
+ chosen=focus=i
+ place.value=String(i)
+ paint();renderPlace()
+ if(scroll)$('local').scrollIntoView({block:'start',behavior:'smooth'})
+}
+place.onchange=()=>visit(Number(place.value),false)
+$('backHome').onclick=()=>visit(0,false)
+const stateView=view=>api('/state',{headers:{'X-Yeoul-View':view}})
+const personAction=(s,p)=>p.source.endsWith('간호')?'간호':p.ailment&&p.act===4?'요양':s.actions[p.act]
+const pageIndex={}
+function portion(id,items,size,draw){
+ const nav=$(id),total=items.length,last=Math.max(0,Math.ceil(total/size)-1)
+ const i=pageIndex[id]=Math.min(last,pageIndex[id]||0)
+ if(!nav.firstChild){
+  const prev=document.createElement('button'),next=document.createElement('button')
+  prev.textContent='‹ 이전';next.textContent='다음 ›'
+  for(const [b,delta] of [[prev,-1],[next,1]])b.onclick=()=>{pageIndex[id]+=delta;draw()}
+  nav.className='pages';nav.append(prev,document.createElement('small'),next)
+ }
+ nav.firstChild.disabled=i===0;nav.lastChild.disabled=i>=last
+ nav.children[1].textContent=total?(i*size+1)+'–'+Math.min(total,(i+1)*size)+' / '+total:'결과 없음'
+ return items.slice(i*size,(i+1)*size)
+}
+function chip(box,text,click){
+ const b=document.createElement('button');b.textContent=text;b.onclick=click;box.append(b);return b
+}
+function options(id,list){
+ const el=$(id),key=JSON.stringify(list)
+ if(el.dataset.key===key)return
+ const old=el.value
+ el.replaceChildren(...list.map(([k,v])=>new Option(v,k)))
+ if(list.some(([k])=>String(k)===old))el.value=old
+ el.dataset.key=key
+}
+let segment=0,pinned=null,areaFilter=null,wishFilter='',sprites=[],inSight=true
+const ageGroup=p=>p.age<18?1:p.age<65?2:3
+const wishesAt=(s,i)=>(s.altar.wishes[i]||[]).filter(w=>w.days&&w.power)
+function resetRoster(){
+ segment=0;areaFilter=null;wishFilter=''
+ for(const key of ['town','lookup','activity'])$(key).value=''
+ pageIndex.rosterNav=0
+}
+function jumpRoster(){
+ $('local').classList.remove('big');roster();$('directory').scrollIntoView({block:'start'})
+}
+function regional(action=''){
+ resetRoster();areaFilter=chosen;$('activity').value=action;jumpRoster()
+}
+function directory(s){
+ options('town',[['','모든 마을'],...s.society.towns.map(g=>[g.tile,g.name])])
+ options('activity',[['','모든 활동'],['ill','치료 중'],...Array.from(new Set([...s.actions,'요양','간호'])).map(a=>[a,a])])
+ const counts=[s.people.length,0,0,0]
+ for(const p of s.people)counts[ageGroup(p)]++
+ $('headcount').textContent='주민 '+counts[0]+'명'
+ $('segments').replaceChildren();$('agebar').replaceChildren()
+ ;['전체','미성년','18–64세','65세 이상'].forEach((label,i)=>{
+ const b=chip($('segments'),label,()=>{segment=i;pageIndex.rosterNav=0;roster()})
+ const n=document.createElement('b');n.textContent=counts[i];b.append(n)
+ if(i){const bar=document.createElement('span');bar.style.flex=String(counts[i]);bar.style.background=['','#d8aa5d','#377a67','#85a9bc'][i];$('agebar').append(bar)}
+ })
+ roster()
+}
+function roster(){
+ if(!live)return
+ const s=live,term=$('lookup').value.trim().toLowerCase(),act=$('activity').value,town=$('town').value
+ const result=s.people.filter((p,i)=>(!segment||segment===ageGroup(p))&&
+ (areaFilter===null||(p.where||0)===areaFilter)&&(!town||String(p.home)===town)&&
+ (!act||(act==='ill'?p.ailment:personAction(s,p)===act))&&
+ (!wishFilter||wishesAt(s,i).some(w=>w.name===wishFilter))&&
+ (!term||(/^#?\d+$/.test(term)?p.uid===Number(term.replace('#','')):(p.name+' '+p.role).toLowerCase().includes(term))))
+ Array.from($('segments').children).forEach((b,i)=>b.setAttribute('aria-pressed',String(segment===i)))
+ $('headcount').textContent=areaFilter!==null?'현 위치 · '+(areaFilter?coords(s.atlas.tiles[areaFilter]):'여울 마을'):wishFilter?'소망 · '+wishFilter:'주민 '+s.people.length+'명'
+ const list=$('roster');list.replaceChildren()
+ for(const p of portion('rosterNav',result,8,roster)){
+ const b=chip(list,'',()=>{
+ pinned=pinned===p.uid?null:p.uid
+ roster();renderPlace()
+ if(pinned!==null)$('profile').scrollIntoView({block:'nearest'})
+ })
+ b.setAttribute('aria-pressed',String(pinned===p.uid))
+ const name=document.createElement('b'),action=document.createElement('em'),info=document.createElement('small')
+ name.textContent=p.name+' · '+p.age+'세';action.textContent=personAction(s,p)
+ info.textContent='#'+p.uid+' · '+p.role+' · 건강 '+p.hp+' · 기력 '+p.energy+(p.ailment?' · '+p.ailment.name:'')
+ b.append(name,action,info)
+ }
+ const p=s.people.find(x=>x.uid===pinned)
+ $('profile').hidden=pinned===null;$('pickHint').hidden=pinned!==null
+ const box=$('people');box.replaceChildren()
+ if(!p){if(pinned!==null)box.textContent='현재 생존 주민 목록에 없습니다. 추모 기록을 확인하세요.';return}
+ const i=s.people.indexOf(p)
+ const card=document.createElement('article');box.append(card)
+ const line=(tag,value)=>{const el=document.createElement(tag);el.textContent=value;card.append(el);return el}
+ line('b',p.name+' ('+p.gender+') · '+p.age+'세 · '+p.generation+'세대')
+ line('div',p.role+' · '+personAction(s,p)+' · '+p.source)
+ line('small',(s.society.towns.find(g=>g.tile===p.home)?.name||'여울')+' 거주 · 읽기·쓰기 가능')
+ line('div','건강 '+p.hp+' · 기력 '+p.energy)
+ const energy=line('progress','');energy.max=100;energy.value=p.energy
+ if(p.ailment){const a=p.ailment;line('em',a.kind+' · '+a.name+' · 통증 '+a.pain+'/5 · '+a.reason+' · 간호 '+a.care+'회')}
+ line('div','목표 · '+p.goal)
+ if(p.futurePlan)line('div','미래 관심 · '+p.futurePlan)
+ line('small',(p.parents?'부모 '+p.parents.join('·'):p.arrival?'이주민':'첫 정착민')+(p.mentor?' · 스승 '+p.mentor+' ('+p.lessons+'회)':''))
+ if(p.memory.length)line('p',p.memory[0].msg)
+ line('div','소망 · '+(wishesAt(s,i).map(w=>w.name+' '+w.days+'일 '+w.power+'/100').join(' / ')||'없음'))
+ if(p.intent?.until>s.t)line('small','지침서에서 얻은 관심 · '+p.intent.topic)
+ line('b','기본 본능');line('small','현재 강도 · 100점 기준 · 매일 갱신')
+ for(const [key,val] of Object.entries(p.drives||{})){
+ const label=line('label',key);label.style.cssText='display:grid;grid-template-columns:90px 1fr 32px;gap:6px;align-items:center'
+ const m=document.createElement('meter');m.style.width='100%';m.max=100;m.value=val;label.append(m,String(val))
+ }
+ chip(card,'현재 위치 보기 ↗',()=>visit(p.where||0))
+}
+$('clearPeople').onclick=()=>{resetRoster();pinned=null;roster();renderPlace()}
+$('unpin').onclick=()=>{pinned=null;roster();renderPlace();$('directory').scrollIntoView({block:'nearest'})}
+for(const k of ['lookup','town','activity'])$(k).oninput=()=>{pageIndex.rosterNav=0;roster()}
+function inhabitants(s,visitors){
+ const box=$('here');box.replaceChildren()
+ const groups=new Map()
+ for(const p of visitors){
+ const act=personAction(s,p)
+ if(!groups.has(act))groups.set(act,[])
+ groups.get(act).push(p)
+ }
+ if(!visitors.length)box.textContent='현재 이곳에 있는 주민이 없습니다.'
+ else chip(box,'현지 주민 '+visitors.length+'명 ›',()=>regional())
+ sprites=[]
+ for(const [action,group] of groups){
+ chip(box,action+' '+group.length+'명',()=>regional(action))
+ if(visitors.length<=12)for(const p of group)sprites.push([p,1])
+ else sprites.push([group.find(p=>p.uid===pinned)||group[0],group.length])
+ }
+ const visible=new Set(sprites.map(([p])=>p.uid))
+ for(const id of tracks.keys())if(!visible.has(id))tracks.delete(id)
+}
+new IntersectionObserver(([e])=>{inSight=e.isIntersecting}).observe($('local'))
+
+function updatePlace(s){
+ live=s
+ const tiles=s.atlas.tiles
+ if(place.options.length!==tiles.length||place.dataset.towns!==String(s.society.towns.length)){
+ place.dataset.towns=s.society.towns.length
+ tiles.forEach((t,i)=>{
+ const title=i?coords(t)+(t.village?' ◆ '+t.village:t.camp?' ⚑':''):'여울 마을'
+ if(!place.options[i])place.add(new Option(title,String(i)))
+ else if(place.options[i].text!==title)place.options[i].text=title
+ })}
+ renderPlace()
+}
+function renderPlace(){
+ const s=live,t=s.atlas.tiles[chosen],visitors=s.people.filter(p=>(p.where||0)===chosen)
+ $('map').hidden=!!chosen;scene.hidden=!chosen
+ $('backHome').hidden=!chosen
+ $('area').textContent=chosen?coords(t)+(t.village?' · '+t.village:t.camp?' · 개척 거점':' · 야생 지역'):'여울 마을'
+ inhabitants(s,visitors)
+ $('inventory').textContent=chosen?t.plant+' '+t.plants+'포기 · '+t.animal+' '+t.animals+'마리 · '+t.resource+' '+t.supply+'/12':'첫 정착지 · 건물 '+s.level+'채'
+ $('found').textContent=chosen?time(t.t)+' '+t.by+' 발견 · '+s.weather:'마을 공동 창고 · '+s.weather
+ vista(performance.now())
+}
+const tracks=new Map()
+let frame=0
+function vista(ms){
+ if(!live||isLab||journal||document.hidden)return
+ const s=live,t=s.atlas.tiles[chosen],village=chosen===0
+ const canvas=$(village?'map':'scene'),g=canvas.getContext('2d')
+ const slow=matchMedia('(prefers-reduced-motion: reduce)').matches
+ const now=s.paused||slow?0:ms/1000,h=(s.t+23)%24,night=h<6||h>=20
+ const seed=(s.atlas.seed+137*t.x+433*t.y)|0,rand=(i,n)=>Math.abs(Math.imul((i*349+seed)^4957,2654435761)>>>2)%n
+ const season=s.life.season,winter=season==='겨울',autumn=season==='가을'
+ const rect=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(Math.round(x),Math.round(y),w,h)}
+ const disk=(x,y,a,b,c)=>{g.fillStyle=c;g.beginPath();g.ellipse(Math.round(x),Math.round(y),a,b,0,0,Math.PI*2);g.fill()}
+ const mark=(x,y,txt,size,color)=>{g.fillStyle=color;g.textAlign='center';g.font='bold '+size+'px system-ui';g.fillText(txt,x,y)}
+ const line=(a,b,c,d,w,color)=>{g.strokeStyle=color;g.lineWidth=w;g.beginPath();g.moveTo(a,b);g.lineTo(c,d);g.stroke()}
+ const j=species.indexOf(t.animal),base=winter?'#d4e2dc':autumn?'#d6b670':s.weather==='가뭄'?'#d2c47b':season==='여름'?'#83b065':'#a5c775'
+ const water='#4599ab',dark='#285248',bark='#705037',light='#f8dea0'
+ g.imageSmoothingEnabled=false
+ const sky=g.createLinearGradient(0,0,0,85)
+ sky.addColorStop(0,night?'#172d52':h===18?'#e99273':'#85c3db');sky.addColorStop(1,night?'#60789a':h===18?'#ffd39b':'#e1edd6')
+ rect(0,0,640,360,sky)
+ disk(510,36,18,18,night?'#fff7dc':'#fff1af')
+ if(night)for(let i=0;i<45;i++)rect(rand(84+i,640),rand(100+i,60),2,2,'#fff6d2')
+ for(let i=0;i<6;i++){
+ const x=(rand(i,760)+now*3)%760-65,y=12+rand(i+13,38)
+ for(let k=0;k<4;k++)disk(x+k*12,y-4*(k%2),19,6+k%3*2,'#ffffff45')
+ }
+ for(let i=0;i<2;i++)for(let x=0;x<640;x+=3){
+ const y=52+i*18+Math.sin(x/51+i+seed)*12+Math.cos(x/23)*6+rand(x,4)
+ rect(x,y,3,90-y,i?'#4c8578':'#76a39a')
+ }
+ rect(0,86,640,274,base)
+ for(let i=0;i<1650;i++){
+ const x=rand(i+8,640),y=87+rand(i+250,271)
+ rect(x,y,2+rand(i,6),2,i%3?'#416e4229':'#fff4a942')
+ if(i%27===0&&!winter){rect(x,y,2,5,'#507743');rect(x-1,y-1,4,3,i%2?'#fff8d6':'#ffbb60')}
+ }
+ function tree(x,y,n,pine=false){
+ const a=n/20
+ disk(x+6,y,n,5,'#2948313d');rect(x-3,y-n,6,n,bark)
+ const c=winter?'#c3d5cf':autumn?['#c4753a','#df9239','#bb5938'][rand(x,3)]:'#4a9255'
+ if(pine){for(let u=0;u<3;u++)for(let k=0;k<9;k++)rect(x-k*2*a,y-n*(2.8-u*.6)+k*3,2+k*4*a,4,winter&&k<4?'#eef4ef':u===0?'#468b68':u===1?'#377659':'#245f4a')}
+ else{
+ disk(x,y-n*1.3,n,n*.83,'#336945');disk(x-6*a,y-n*1.7,n*.87,n*.75,c)
+ disk(x+5*a,y-n*1.6,n*.7,n*.65,c);disk(x-7*a,y-n*1.97,n*.47,n*.35,'#f9ed8855')
+ if(j===8)for(let u=0;u<5;u++)rect(x-10+u*4,y-n*1.6+rand(u+x,12),4,4,'#cd4f39')
+ }
+ }
+ const river=y=>480+Math.sin(y/60)*24
+ function house(x,y,w,roof,kind){
+ const height=35
+ disk(x+7,y+2,w*.69,10,'#263e393d')
+ rect(x-w/2,y-height,w,height,'#efd39a');rect(x+w/4,y-height,w/4,height,'#c99460')
+ for(let k=0;k<7;k++)rect(x-w/2,y-k*5,w,1,'#8c553933')
+ for(const side of [-1,1])rect(x+side*(w/2-3),y-34,4,35,bark)
+ rect(x-9,y-25,18,25,bark);rect(x-6,y-21,12,21,'#463a32');rect(x+3,y-13,2,3,light)
+ for(const d of [-1,1]){
+ const u=x+d*w*.31
+ rect(u-8,y-25,16,16,bark);rect(u-6,y-23,12,12,night?'#ffda78':'#87b6b6')
+ rect(u-1,y-23,2,12,bark);rect(u-6,y-18,12,2,bark)
+ }
+ rect(x+15,y-69,10,24,'#8c6854');rect(x+13,y-71,14,5,'#513d35')
+ if(kind===3||kind===0)for(let k=0;k<4;k++){const f=(now*.35+k*.25)%1;disk(x+20+10*f,y-74-f*28,3+f*5,3+f*4,'#fdf3dc65')}
+ for(let k=0;k<12;k++){
+ const len=w+18-3*k
+ rect(x-len/2,y-32-k*2,len,3,k%3===0?'#703e354d':roof)
+ rect(x-len/2+2,y-32-k*2,4,2,'#ffe2acaa')
+ }
+ rect(x-w/2-10,y-33,w+20,5,'#553a2f');rect(x-w/2+5,y-57,w-10,4,'#673d30')
+ rect(x-13,y,26,4,'#bfa278')
+ }
+ if(village){
+ for(let y=86;y<360;y+=2){
+ const x=river(y)
+ rect(x-6,y,89,2,'#d8bd83');rect(x,y,76,2,'#76bcbd');rect(x+7,y,62,2,water)
+ if(y%6===0)rect(x+9+rand(y,39)+6*Math.sin(now+y),y,10,2,'#b8e3dccc')
+ }
+ for(let i=0;i<Math.min(24,s.forest);i++)tree(16+(i%3)*32+rand(i,10),124+Math.floor(i/3)*33,15+rand(i,8),i%3!==0)
+ for(const [x,y,X,Y] of [[90,222,618,222],[265,98,265,338],[154,178,154,317],[382,174,382,323]]){
+ line(x,y,X,Y,25,'#bc9e67');line(x,y,X,Y,21,'#e4c48c')
+ }
+ for(let i=0;i<25;i++)rect(449+i*4,203,3,36,i%2?'#bb8651':'#c69a62')
+ for(const y of [202,234]){rect(446,y,106,4,bark);for(let i=0;i<6;i++)rect(446+i*20,y-6,5,11,'#583a29')}
+ if(s.atlas.vessel){
+ const x=river(304)+23
+ disk(x,305,13,28,bark);disk(x,305,9,23,'#c78950');line(x,302,x,266,3,bark)
+ for(let k=0;k<10;k++)rect(x+2,268+2*k,k*2+1,2,'#fff0cd')
+ }
+ for(const [k,x,y,color] of [[0,155,171,'#b9593e'],[3,383,172,'#724a39'],[4,155,309,'#507487'],[5,384,307,'#42635b']])if(s.level>k)house(x,y,80,color,k)
+ if(s.level>=2)for(let row=0;row<7;row++){
+ rect(552,112+row*13,80,11,'#a07247')
+ for(let k=0;k<6;k++){
+ const x=558+k*13,y=115+row*13
+ rect(x,y-3,3,8,'#476434');rect(x-3,y-5,3,4,'#668334');rect(x+2,y-7,3,6,'#7c933e')
+ rect(x-2,y,7,5,row%2?'#ffb230':'#ec7441')
+ }}
+ if(s.level>=3){
+ disk(267,296,41,24,'#716953');disk(267,292,39,23,'#d8c9a4');disk(267,292,32,17,water)
+ for(let k=0;k<3;k++)rect(245+rand(k+36,25),285+k*5,12,2,'#afe6e2')
+ }
+ for(let k=0;k<3;k++)rect(221+k*6,167-k*6,88-k*12,7,k%2?'#ddd1ac':'#9d977d')
+ rect(238,142,55,14,'#71564b');mark(265,153,'제단',12,'#ffe896');rect(249,125,33,15,'#ac5738');rect(251,123,14,14,'#fff2c9');rect(266,123,14,14,'#ffdf9f');for(let i=0;i<3;i++){rect(253,126+i*3,10,1,bark);rect(268,126+i*3,10,1,bark)}
+ for(const x of [228,302]){rect(x-3,134,6,31,bark);rect(x-7,131,14,6,'#503d35');disk(x,125,6,10+Math.sin(now*8), '#ec7436');disk(x,127,3,6,'#ffe387')}
+ for(let i=0;i<7;i++)tree(570+rand(i+10,57),270+i*12,16,i%2===0)
+ for(let k=0;k<4;k++){rect(410+k*9,334,8,12,'#8b603d');rect(410+k*9,334,7,3,'#ecd4a0')}
+ }else{
+ const lake=x=>210+Math.sin(x/72+seed)*32
+ if(t.kind===1||j===9)for(let x=0;x<640;x+=2){
+ const y=lake(x),depth=j===4?76:185
+ rect(x,y-6,2,depth+12,'#ecd598');rect(x,y,2,depth,'#75bcbc');rect(x,y+6,2,depth-12,water)
+ if(x%10===0)rect(x,y+12+rand(x,51)+Math.sin(now+x)*3,10,2,'#cdf4e380')
+ }
+ for(let k=0;k<t.plants;k++){
+ const x=18+rand(k+801,604)
+ let y=122+rand(k+950,225)
+ if(t.kind===1||j===9)y=lake(x)-5-rand(k,16)
+ if(t.camp&&x<145&&y<202)y=255+rand(k,80)
+ if(t.kind===2||j===8)tree(x,y,13+rand(k,17),[1,6,10].includes(j))
+ else for(let z=0;z<5;z++){
+ const tx=x+z*4,ty=y-rand(k+z,15)
+ line(tx,y,tx+Math.sin(now+k)*3,ty-8,3,'#4b804a')
+ disk(tx,ty-8,4,4,j===3?'#ffce47':j===0?'#fff2bf':'#88973e')
+ }
+ }
+ if(t.village){house(189,164,73,'#557a8a',3);mark(180,96,t.village,13,'#193b35')}
+ if(t.camp){house(78,166,86,'#ae553b',0);rect(130,102,3,66,bark);rect(133,103,20,12,'#d6503a')}
+ for(let k=0;k<t.animals;k++){
+ const x=40+(k%6)*97+rand(50+k,30)+Math.sin(now*.8+k)*13
+ let y=157+Math.floor(k/6)*68+rand(20+k,43)+Math.sin(now*2+k)*4
+ if(t.kind===1||j===9)y=lake(x)+27+Math.floor(k/6)*19
+ if(t.camp&&x<140&&y<205)y+=53
+ disk(x,y,10,3,'#2f533e44');mark(x,y-1,icons[j],22+rand(300+k,8),'#fff')
+ }
+ }
+ const locality=s.society.towns.find(g=>g.tile===chosen)
+ for(const [j,b] of (locality?.buildings||[]).entries()){
+ const x=36+57*j,y=103
+ rect(x-17,y-13,34,18,'#efcd88');rect(x-20,y-18,40,6,'#974632');rect(x-13,y-23,26,6,'#bb6042')
+ rect(x-4,y-6,8,11,'#684a38');mark(x,y-26,b.kind,11,'#142c2a')
+ }
+ if(night||h===6||h===19)rect(0,0,640,360,night?'#10254585':'#e7805936')
+ if(night&&village)for(const [x,y] of [[228,130],[302,130],[155,154],[383,155],[155,294],[384,292]]){
+ const light=g.createRadialGradient(x,y,0,x,y,43);light.addColorStop(0,'#ffd27788');light.addColorStop(1,'#f5b75700');rect(x-43,y-43,86,86,light)
+ }
+ if(s.weather==='비')for(let k=0;k<135;k++){
+ const x=rand(k,640),y=(rand(k+8,360)+now*153)%360
+ if(winter)disk(x,y,2,2,'#ffffffbd');else line(x,y,x-3,y+10,1,'#ffffff82')
+ }
+ const stacked={}
+ for(const [slot,[p,count]] of sprites.entries()){
+ const i=p.uid
+ const idx=p.act,at=stacked[idx]||0;stacked[idx]=at+1
+ const [u,v]=village?[[572,213],[443,278],[87,220],[399,195],[144,194],[170,338],[452,213],[399,188],[266,189],[157,339],[180,200],[266,188],[266,188]][idx]:[190,172]
+ const grouped=sprites.length>1&&sprites.some(([,n])=>n>1)
+ const X=grouped?75+(slot%5)*122:at<9?u+(at%3-1)*47:34+((at-9)%11)*56,Y=grouped?316-Math.floor(slot/5)*75:at<9?v-Math.floor(at/3)*43:325-Math.floor((at-9)/11)*48
+ let pos=tracks.get(p.uid)
+ if(!pos||pos.where!==chosen||slow)pos={x:X,y:Y,where:chosen}
+ const dist=Math.hypot(X-pos.x,Y-pos.y),step=s.speed>=10?24:10
+ if(!s.paused&&dist){pos.x+=(X-pos.x)*Math.min(1,step/dist);pos.y+=(Y-pos.y)*Math.min(1,step/dist)}
+ tracks.set(p.uid,pos)
+ const x=Math.round(pos.x),y=Math.round(pos.y),walk=dist>4?Math.sin(now*17)*3:0,work=Math.sin(now*6)*2
+ g.save();g.translate(x,y)
+ if(p.age<18)g.scale(.78,.78)
+ disk(0,0,11,4,'#25322655')
+ const shirt=['#31579b','#a94060','#594590','#087977','#b36a21','#833f2a'][i%6]
+ for(const side of [-1,1])rect(side*4-2,-7,5,7+walk*side,'#483633')
+ rect(-7,-19,14,14,shirt);rect(-7,-9,14,2,'#eec776');rect(-7,-29,14,11,'#ffcf96')
+ rect(-8,-31,16,5,p.age>=65?'#efeee4':'#432e2a');rect(-8,-27,3,6,'#543427')
+ rect(2,-24,2,2,'#342e30');rect(6,-24,2,2,'#342e30')
+ rect(6,-16+work,6,5,'#f9b47d')
+ if(idx===5||idx===9){rect(9,-16,12,9,'#fff4d3');line(12,-12,18,-20+work,2,bark)}
+ if(idx===1){rect(9,-11,9,10,'#876043');rect(9,-11,9,3,'#7fc5de')}
+ if(idx===2){line(11,-12,18,-28+work,3,bark);rect(15,-28+work,9,5,'#aec3c9')}
+ if(p.ailment){disk(14,-28,8,8,'#fff5df');mark(14,-28,'✚',12,'#af4034')}
+ else if(p.source.endsWith('간호'))mark(12,-23,'♥',13,'#9a3a36')
+ else if(idx===4)mark(12,-23,'z',12,'white')
+ g.restore()
+ const label=count>1?personAction(s,p)+' ×'+count:p.name
+ const width=Math.max(44,Math.min(118,label.length*11+6))
+ rect(x-width/2,y-50,width,17,p.uid===pinned?'#a34d21':'#182c34df');mark(x,y-37,label,11,'#fff6de')
+ }
+ rect(10,10,159,25,'#15323cce');mark(89,27,season+' · '+s.weather+' · '+String(h).padStart(2,'0')+'시',13,'white')
+}
+function animateVista(ms){
+ if(inSight&&!document.hidden&&!live?.paused&&ms-frame>100){vista(ms);frame=ms}
+ requestAnimationFrame(animateVista)
+}
+if(!journal&&!isLab)requestAnimationFrame(animateVista)
+function showAltar(s){
+ const a=s.altar,box=$('altarRules')
+ const status=['제안','검증 중','활성','보류','철회']
+ $('altarSummary').textContent='활성 '+a.rules.filter(e=>e.phase===2).length+' · 보류 '+a.rules.filter(e=>e.phase===3).length
+ if(box.dataset.tick!==String(s.t)){
+ box.dataset.tick=s.t
+ $('wishes').replaceChildren()
+ const totals=new Map()
+ s.people.forEach((p,i)=>{for(const w of wishesAt(s,i))totals.set(w.name,(totals.get(w.name)||0)+1)})
+ if(!totals.size)$('wishes').textContent='지속 중인 소망 없음'
+ for(const [name,n] of totals)chip($('wishes'),name+' '+n+'명 ›',()=>{resetRoster();wishFilter=name;jumpRoster()})
+ }
+ if(box.dataset.version===JSON.stringify(a.rules))return
+ box.dataset.version=JSON.stringify(a.rules)
+ box.replaceChildren()
+ if(!a.rules.length)box.textContent='아직 제안된 규칙이 없습니다.'
+ for(const e of a.rules){
+ const row=document.createElement('div');row.className='entry'
+ const title=document.createElement('b'),info=document.createElement('small'),detail=document.createElement('div')
+ title.textContent=e.name+' · '+status[e.phase]
+ info.textContent=e.by+' · '+time(e.created)+' · '+e.note
+ detail.textContent=e.summary+(e.effect?' · 최근 '+time(e.applied)+' '+e.effect:'')
+ row.append(title,info,detail)
+ if(e.phase<3){
+ const btn=document.createElement('button');btn.textContent='규칙 철회'
+ btn.onclick=()=>{if(confirm(e.name+' 규칙의 이후 작동을 중지할까요? 이미 생긴 주민과 자원은 유지됩니다.'))set('withdraw',e.id).catch(fail)}
+ row.append(btn)
+ }
+ box.append(row)
+ }
+}
+let tabPrivate=false,seq=0
+let checklistMode=false
+function drawArt(p,a){
+ const wrap=document.createElement('div'),c=document.createElement('canvas')
+ c.width=96;c.height=54;c.style.cssText='max-width:240px;display:block'
+ const g=c.getContext('2d')
+ const rect=(x,y,w,h,color)=>{g.fillStyle=color;g.fillRect(x,y,w,h)}
+ const rgb=arr=>'rgb('+arr.join(',')+')'
+ rect(0,0,96,54,rgb(p.sky))
+ const [x,y,r]=p.sun
+ for(let i=-r;i<=r;i++){const d=Math.round(Math.sqrt(r*r-i*i));rect(x-d,y+i,d*2+1,1,'#ffe6a0')}
+ for(let i=0;i<96;i++){
+ const f=i/12,k=Math.floor(f),h=Math.floor(p.hills[k]+(f-k)*(p.hills[k+1]-p.hills[k]))
+ rect(i,h,1,38-h,'#647581');rect(i,h+4,1,38-h,'#466760')
+ }
+ rect(0,35,96,19,rgb(p.ground))
+ if(a.kind===1)for(let i=0;i<19;i++)rect(45+p.stream[Math.floor(i/4)],35+i,6+i*.5,1,'#79cbd3')
+ for(const [i,x] of p.grove.entries()){
+ const y=37+(i%3)*4
+ rect(x,y-5,2,7,'#624337')
+ for(let j=0;j<5;j++)rect(x-j,y-13+j*2,j*2+2,3,a.kind===0?'#638348':'#27594a')
+ }
+ for(let i=0;i<Math.min(a.plants,24);i++)rect((7+i*17)%95,44+(i*7)%9,2,2,'#f2d786')
+ if(a.weather==='비')for(let i=0;i<44;i++)rect(i*31%96,i*7%54,1,3,'#cbe4e7aa')
+ if(a.weather==='흐림')rect(0,0,96,54,'#7d879055')
+ if(a.weather==='가뭄')rect(0,0,96,54,'#e8984444')
+ const text=document.createElement('small');text.textContent=a.land+' · '+a.weather+' · '+time(a.t)
+ wrap.append(c,text);return wrap
+}
+function cards(rows){
+ const list=$('list');list.replaceChildren()
+ if(!rows.length)list.textContent='해당하는 기도가 없습니다.'
+ for(const r of rows){
+ const d=document.createElement('div');d.className='entry';d.dataset.request=r.id;list.append(d)
+ const line=(tag,text)=>{const n=document.createElement(tag);n.textContent=text;d.append(n);return n}
+ line('small','#'+r.id+' · '+time(r.t)+' · '+r.person+' · '+r.kind)
+ line('b',r.msg)
+ line('div',r.plan)
+ line('em',(r.history.some(h=>h.note.includes('자동 승인'))?'자동 승인 · ':'')+r.status+' · '+r.note)
+ if(r.history.length)line('small',r.history.map(h=>time(h.t)+' '+h.status).join(' → '))
+ if(r.album&&r.program){
+ const gallery=line('div','');gallery.style.cssText='display:flex;flex-wrap:wrap;gap:12px;margin:10px 0'
+ for(const a of Object.values(r.album))gallery.append(drawArt(r.program,a))
+ }
+ const act=r.status==='대기'?'approve':r.status==='완료'&&r.program?'revoke':r.mode!=='blocked'&&['보류','실패'].includes(r.status)?'retry':''
+ if(!act)continue
+ const label=act==='revoke'?'그림 규칙 철회':act==='retry'?'재승인하고 다시 시도':'관리자 승인 후 실행'
+ const l=line('label',' '+label);l.style.cssText='display:block;margin-top:10px;color:#165644;cursor:pointer;font-weight:650'
+ const input=document.createElement('input');input.type='checkbox';input.setAttribute('aria-label',label);l.prepend(input)
+ input.onchange=async()=>{
+ if(!input.checked)return
+ const action=act==='revoke'?'새 그림 생성을 중지합니다.':r.plan+(r.mode==='art'?' · Codex 사용량이 발생합니다.':'')
+ if(!confirm('#'+r.id+' '+r.person+' · '+action+'\n'+label+'할까요?')){input.checked=false;return}
+ input.disabled=true
+ try{await api('/set/'+act+'/'+r.id,{method:'POST',headers:{'X-Seed':'1'}});await logs(before)}
+ catch{input.checked=false;input.disabled=false;$('error').textContent='처리 여부를 최신 기록에서 확인하세요. 중복 승인은 차단됩니다.'}
+ }
+ }
+}
+$('requests').onclick=()=>{location.hash='requests';switchLog(true,true).catch(fail)}
+
+async function switchLog(v,check=false){
+ checklistMode=check
+ $('requests').setAttribute('aria-pressed',check)
+ $('privateInfo').textContent=check?'새 기도는 연구소 설정에 따라 자동 승인됩니다. 과거 대기 건은 직접 승인할 수 있습니다. 세계가 정지 중이면 재개까지, Codex는 자율성과 호출 한도가 허용될 때까지 기다립니다.':'관찰자 전용 · 주민 사이에 공유되지 않습니다.'
+
+ tabPrivate=v;before='';next='';seq++
+ $('filter').hidden=v;$('person').hidden=!v
+ $('general').setAttribute('aria-pressed',!v);$('personal').setAttribute('aria-pressed',v&&!check)
+ $('privateInfo').hidden=!v
+ $('list').replaceChildren();$('more').hidden=true
+ if(v){
+ const d=await stateView('names')
+ if(!tabPrivate)return
+ $('person').replaceChildren(new Option('모든 주민',''))
+ for(const p of [...d.people,...d.life.graves])$('person').add(new Option(p.name,p.name))
+ }
+ await logs()
+}
+$('general').onclick=()=>{location.hash='public';switchLog(false).catch(fail)}
+$('personal').onclick=()=>{location.hash='prayers';switchLog(true).catch(fail)}
+$('person').onchange=()=>logs().catch(fail)
+
+$('wide').onclick=()=>{
+ const el=$('local')
+ el.classList.toggle('big')
+ if(el.classList.contains('big'))el.scrollIntoView()
+}
+$('closeWide').onclick=()=>$('local').classList.remove('big')
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('closeWide').click()})
+function lives(s){
+ $('ages').textContent=s.life.season+' · 세계 48일 = 1년 · 주민 '+s.people.length+'명 · 추모 '+(s.life.graveCount??s.life.graves.length)+'명'
+ const roles=new Map()
+ for(const p of s.people)roles.set(p.role,(roles.get(p.role)||0)+1)
+ $('memories').textContent=[...roles].map(([role,count])=>role+' '+count+'명').join(' · ')
+ $('graves').textContent=s.life.graves.slice(-4).map(p=>p.name+' '+p.age+'세 · '+time(p.died)+' 별세').join(' / ')
+}
+let paused=0
+let revision=0,reading=false
+async function update(){
+ const rev=++revision
+ const s=await stateView('home');if(rev!==revision)return;paused=+s.paused;$('setup').hidden=!!s.t||!!s.branch||!s.paused;$('pause').disabled=!s.people.length
+ const outlook=s.future.watch
+ $('outlook').textContent=!s.people.length?'문명 종료':!s.t?'시작 대기 · 성인 두 명이 처음 만나는 세계':outlook?.warning||'현재 세대 단절 경보 없음'
+ $('signals').textContent=outlook?'동거·혼인 '+outlook.pairs+'쌍 · 연령 조건 충족 '+outlook.eligible+'쌍 · 공동 희망 '+outlook.joint+'쌍 · 임신 '+outlook.expect+'명 · 미성년 '+outlook.young+'명 · 마지막 출생 또는 정착 후 '+outlook.years+'년 경과':'동거와 자녀 계획은 따로 결정합니다. 외부 이주와 인구 자동 보충은 없습니다.'
+ $('clock').textContent=time(Math.max(0,s.t-1))+'  ·  '+s.weather+'  ·  '+(paused?'정지':'진행 중')
+ $('pause').textContent=paused?(!s.t?'▶ 첫 시작':!s.people.length?'종료':'▶ 재개'):'Ⅱ 일시 정지'
+ for(const k of ['speed','auto'])if(document.activeElement!==$(k))$(k).value=s[k]
+ const changed=!live||live.t!==s.t||live.paused!==s.paused||live.speed!==s.speed||live.auto!==s.auto
+ if(changed){
+ atlas(s);updatePlace(s);lives(s);directory(s)
+ }else live=s
+ if(!jumped&&location.hash.startsWith('#town-')){const n=Number(location.hash.slice(6));jumped=true;if(s.atlas.tiles[n]?.village)visit(n)}
+ showAltar(s)
+ $('bookCount').textContent='독서 '+s.book.reads+'회 · 덧글 '+s.book.count+'편'
+ $('stock').innerHTML=['식량','식수','목재','숲'].map((n,i)=>n+'<b>'+[...s.stock,s.forest][i]+'</b>').map(x=>'<div>'+x+'</div>').join('')
+ $('build').innerHTML='<h2>마을 성장 · 기록 '+s.books+'쪽</h2>'+(s.projects.slice(0,s.level).join(' · ')||'첫 정착지 준비 중')+'<br><small>'+(s.projects[s.level]?'다음 건물 '+s.projects[s.level]+' · '+s.work+'/'+(2+s.level):'건설 완료')+'</small>'
+ $('ritual').innerHTML='<h2>정오의 연구 의식</h2>'+(s.known.map(i=>s.topics[i]).join(' · ')||'첫 지식을 기다리는 중')+'<br><small>하루 한 질문 · 공개 백과 조회<br>최근 24시간 사용량 '+['Codex','조회'].map((k,i)=>k+' '+(s.usage[k]||[]).filter(t=>Date.now()-t<86400000).length+(i?'/16':'회')).join(' · ')+'<br>'+(s.busy.join(' · ')||'대기')+'</small>'
+ entries($('news'),s.recent)
+}
+async function set(k,v){await api('/set/'+k+'/'+v,{method:'POST',headers:{'X-Seed':'1'}});await update()}
+$('pause').onclick=()=>{if($('pause').textContent.includes('첫 시작')&&!confirm('여울 5의 시간을 시작할까요? 허용된 외부 기능은 계정 사용량이 발생할 수 있습니다.'))return;set('paused',1-paused).catch(fail)}
+for(const k of ['speed','auto'])$(k).onchange=e=>{e.target.blur();set(k,e.target.value).catch(fail)}
+let before='',next=''
+async function logs(b=''){
+ const id=++seq
+ before=b
+ const query=tabPrivate?(checklistMode?'requests':'private')+'&person='+encodeURIComponent($('person').value):encodeURIComponent($('filter').value)
+ const rows=await api('/logs?type='+query+'&before='+b)
+ if(id!==seq)return
+ if(checklistMode)cards(rows.slice(0,40));else entries($('list'),rows.slice(0,40));$('more').hidden=rows.length<=40;next=rows[39]?.id
+}
+$('more').onclick=()=>logs(next).catch(fail);$('refresh').onclick=$('filter').onchange=()=>logs().catch(fail)
+const expanded=new Set()
+let townState
+$('townPick').onchange=()=>{pageIndex.townNav=0;community(townState)}
+function community(s){
+ townState=s
+ const civ=s.society,box=$('communities')
+ box.replaceChildren()
+ const peopleById=new Map(s.people.map(p=>[p.uid,p]))
+ const get=id=>peopleById.get(id)?.name||'이전 주민'
+ $('socialTotal').textContent='마을 '+civ.towns.length+' · 개인 거래 '+civ.trades+' · 마을 교역 '+civ.caravans+' · 갈등 '+civ.conflicts+' · 화해 '+civ.healed
+ options('townPick',[['','모든 마을'],...civ.towns.map(g=>[g.tile,g.name])])
+ const shown=civ.towns.filter(g=>!$('townPick').value||String(g.tile)===$('townPick').value)
+ for(const g of portion('townNav',shown,6,()=>community(townState))){
+ const a=document.createElement('article')
+ function field(tag,str){const el=document.createElement(tag);el.textContent=str;a.append(el)}
+ const members=s.people.filter(p=>p.home===g.tile)
+ field('h2',g.name+' · '+members.length+'명')
+ if(g.tile){
+ const link=document.createElement('a');link.href='/#town-'+g.tile;link.textContent='정착지 관찰 ↗';a.append(link)
+ }
+ field('div','공동 창고 · '+(g.stock||s.stock).map((n,k)=>['식량','식수','목재'][k]+' '+n).join(' / '))
+ field('small','생활 부담 '+g.stress+'/12 · 표결 '+g.votes+'회 · 미해결 갈등 '+g.disputes.length+'건')
+ if(g.law){
+ field('b',g.law.name+' · 대표 '+get(g.law.leader))
+ field('small',g.law.voters)
+ }
+ for(const f of g.disputes)field('div',get(f.a)+' · '+get(f.b)+' — '+f.reason+' / '+elapsed(f.since)+'부터 협력 중단')
+ for(const [label,items] of [['문화',g.culture],['신앙',g.faith]])for(const q of items){
+ const members=q.members.filter(id=>peopleById.get(id)?.home===g.tile).map(get)
+ field('div',label+' · '+q.title+' · '+q.count+'회')
+ field('small','현재 주민 중 참여 경험 · '+(members.join(', ')||'없음'))
+ }
+ const details=document.createElement('details'),summary=document.createElement('summary')
+ summary.textContent='주민별 보관 현황 · '+members.length+'명'
+ details.open=expanded.has(g.tile)
+ details.ontoggle=()=>{
+ if(!details.isConnected)return
+ if(details.open){expanded.add(g.tile);showMembers()}else expanded.delete(g.tile)
+ }
+ details.append(summary);a.append(details)
+ function showMembers(){
+ if(details.children.length>1)return
+ for(const p of members){
+ const line=document.createElement('div');line.className='entry'
+ line.textContent=p.name+' · '+p.role+' · '+(p.owns?'개인 식량 '+p.bag[0]+' / 식수 '+p.bag[1]+' / 목재 '+p.bag[2]:'공동 물자 이용')
+ details.append(line)
+ }
+ }
+ if(details.open)showMembers()
+ box.append(a)
+ }
+}
+let jumped=false
+async function showCommunity(){
+ const on=journal&&location.hash==='#society'
+ $('community').hidden=!on
+ if(on)community(await stateView('towns'))
+}
+
+window.addEventListener('hashchange',()=>{if(journal&&location.hash==='#society'){$('filter').value='society';switchLog(false).catch(fail)}showCommunity().catch(fail)})
+async function poll(){
+ if(reading||document.hidden)return
+ reading=true
+ try{if(!journal)await update();else await Promise.all([showCommunity(),before?null:logs()])}catch{fail()}finally{reading=false}
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)(isLab?loadLab():poll()).catch(fail)})
+const labKeys={prayers:"prayers",modules:"modules",visitors:"visitors",mode:'mode',field:'field',period:'period',study:'study',labAuto:'auto',labSpeed:'speed'}
+let latest,archive=[],cursor='',loading=false
+function drawResearchArt(d,e){
+ const p=e.program
+ if(!p||e.start==null)return
+ const label={food:'식량',water:'물',wood:'목재',plants:'식생',animals:'동물',forest:'숲',care:'돌봄',energy:'기력',learning:'전승',trust:'신뢰',relief:'공동 육아',commons:'비축식',morale:'사기'}
+ const flow=label[p.spend]+' 1 → '+label[p.gain]+' +'+p.amount
+ const title=e.title||e.observation
+ const btn=document.createElement('button')
+ btn.className='labArt';btn.type='button';btn.setAttribute('aria-label',title+' 그림 확대 · 최대 '+flow)
+ const tree='<path d="M0 0v-26" stroke="#734c33" stroke-width="6"/><path d="M-16 -15L0 -49L16 -15Z" fill="#326b58"/><path d="M-12 -27L0 -53L12 -27Z" fill="#519464"/>'
+ const at=(x,y,body,k=1)=>'<g transform="translate('+x+' '+y+') scale('+k+')">'+body+'</g>'
+ const person=(color)=>'<path d="M-5 -12V0M5 -12V0" stroke="#453c38" stroke-width="6"/><path d="M-10 -9L-7 -26H7L10 -9Z" fill="'+color+'"/><circle cy="-32" r="9" fill="#ffc58e"/><path d="M-10 -30Q-10 -48 9 -37L10 -33L-4 -34L-8 -27Z" fill="#44352d"/><circle cx="5" cy="-31" r="1.2"/>'
+ const sprout='<path d="M0 0v-12" stroke="#385c35" stroke-width="3"/><path fill="#39874e" d="M0 -6Q-14 -5 -13 -18Q0 -18 0 -6M0 -10Q0 -24 14 -24Q14 -11 0 -10"/>'
+ const bowl='<ellipse rx="17" ry="9" fill="#fff9e1"/><path d="M-19 0H19Q15 27 -14 14Z" fill="#447b8a"/>'
+ const chick='<circle r="10" fill="#ffce40"/><circle cx="6" cy="-8" r="7" fill="#ffe073"/><circle cx="8" cy="-10" r="1.6"/><path d="M12 -9l7 3 -7 2" fill="#cd612f"/>'
+ const fence='<path d="M24 74H156M24 86H156M32 60V97M62 60V97M118 60V97M148 60V97" stroke="#9c6337" stroke-width="6"/>'
+ const logs='<rect width="54" height="12" rx="6" fill="#834928"/><circle cx="48" cy="6" r="5" fill="#efb570"/><path d="M7 3h29" stroke="#b47a45" stroke-width="2"/>'
+ let scene=''
+ switch(p.gain){
+ case 'water':
+ scene=[0,1,2].map(i=>at(22+i*46,36+i*12,'<path d="M0 0h42l-4 39H4Z" fill="#a06338"/><path d="M4 6H38L35 30H7Z" fill="'+['#765344','#6d9990','#56bedd'][i]+'"/><path d="M-4 0h50M0 33h42" stroke="#654732" stroke-width="5"/><path d="M32 7h15v10" fill="none" stroke="#e1f8ed" stroke-width="4"/>')).join('');break
+ case 'plants':
+ scene='<path d="M42 58H138L162 96H18Z" fill="#975632" stroke="#d49a57" stroke-width="6"/>'+[0,1,2].map(i=>at(52+i*37,71,sprout)+at(41+i*45,91,sprout,1.2)).join('');break
+ case 'wood':
+ scene=(/말림/.test(title)?'<path d="M35 95V36H145V95" stroke="#744325" stroke-width="6" fill="none"/><path d="M17 39L90 9L163 39Z" fill="#b75738"/>':at(44,94,person('#265b62')))+at(68,81,logs)+at(75,68,logs)+at(65,55,logs)+'<path d="M92 55V94" stroke="#fad680" stroke-width="5"/>';break
+ case 'animals':
+ scene=fence+(/병아리|닭|알을/.test(title+e.why)?at(52,86,chick)+at(87,82,chick,1.55)+at(126,90,chick,.8):'<ellipse cx="80" cy="80" rx="30" ry="16" fill="#fffbeb"/><path d="M95 68l-8 -13 18 6 16 -6 -6 14" fill="#75452c"/><circle cx="105" cy="72" r="13" fill="#694932"/><circle cx="110" cy="69" r="2" fill="white"/>');break
+ case 'care':
+ scene=at(39,95,person('#367667'))+'<path d="M60 96V65M145 96V69M58 85H149" stroke="#784125" stroke-width="6"/><circle cx="76" cy="71" r="11" fill="#f8ba80"/><path d="M83 82V64H127L141 82" fill="#629fb2"/><path d="M101 33V55M90 44H112" stroke="#c5493a" stroke-width="8"/>'+(p.spend==='food'?at(54,75,bowl,.66):p.spend==='water'?'<rect x="65" y="60" width="24" height="6" fill="white"/>':at(84,88,logs));break
+ case 'forest':scene=at(57,94,tree)+at(99,88,tree,1.5)+at(132,97,sprout);break
+ case 'food':scene=at(47,87,sprout,1.7)+at(88,71,bowl,1.45)+at(135,88,sprout,1.6);break
+ default:scene=at(44,92,person('#27706c'),1.25)+at(133,94,person('#b74b39'))+(p.gain==='energy'?at(87,78,bowl)+at(64,55,logs,.85):p.gain==='learning'?'<path d="M60 52L90 60L120 52V82L90 90L60 82Z" fill="#fff8dd" stroke="#814d37" stroke-width="3"/>':'<path d="M90 77Q46 33 90 44Q134 33 90 77" fill="#ca4937"/>')
+ }
+ // Only fixed drawing primitives enter SVG markup. Resident text uses textContent.
+ btn.innerHTML='<svg aria-hidden="true" viewBox="0 0 180 110"><rect width="180" height="110" fill="#afe1e2"/><circle cx="138" cy="22" r="14" fill="#fff0aa"/><path d="M0 59L40 20L98 62L150 37L180 67V110H0" fill="#74aa90"/><path d="M0 66Q70 50 180 69V110H0" fill="#a8c96f"/>'+at(11,78,tree)+at(171,74,tree,.8)+'<ellipse cx="90" cy="89" rx="77" ry="18" fill="#e7c681"/>'+scene+'</svg>'
+ btn.append('최대 '+flow)
+ btn.onclick=()=>{
+ const modal=document.createElement('dialog')
+ modal.className='artDetail';modal.setAttribute('aria-label',title)
+ const add=(tag,t)=>{const x=document.createElement(tag);x.textContent=t;modal.append(x);return x}
+ add('h3',title);modal.append(btn.firstChild.cloneNode(true))
+ add('p',e.why||e.observation);add('p',e.summary||flow)
+ add('p','실제 '+e.uses+'회 · 누적 +'+e.total)
+ add('button','닫기').onclick=()=>modal.close()
+ modal.onclose=()=>modal.remove()
+ modal.onclick=ev=>{if(ev.target===modal)modal.close()}
+ document.body.append(modal);modal.showModal()
+ }
+ d.style.display='flow-root';d.append(btn)
+}
+function showExperiments(box,rows){
+ const filtered=rows.filter(e=>$('labFilter').value==='전체'||e.state===$('labFilter').value)
+ box.replaceChildren()
+ if(!filtered.length)box.textContent='표시할 연구가 없습니다.'
+ for(const e of portion(box.id+'Nav',filtered,10,renderLab)){
+ const d=document.createElement('div');d.className='entry'
+ const line=(tag,msg)=>{const el=document.createElement(tag);el.textContent=msg;d.append(el)}
+ drawResearchArt(d,e)
+ line('small','v'+e.id+' · '+e.by+' · '+time(e.created)+' · '+e.state+(e.state==='대기'?' · 우선순위 '+rank(e):''))
+ line('b',e.title||e.observation)
+ if(e.title)line('div',e.observation)
+ if(e.why)line('div','제안 이유 · '+e.why)
+ if(e.success)line('div','주민의 목표 · '+e.success)
+ if(e.file)line('small','검증된 서버 모듈 · '+e.file)
+ if(e.retryOf)line('small','제약을 검토한 대안 · v'+e.retryOf)
+ if(e.service)line('div','주민 제도 · '+e.service.activity+' · '+e.service.unit+' '+e.service.units+'개 · 주민 참여 '+e.service.visits+'회')
+ if(e.comparison)line('small',e.comparison)
+ if(e.established)line('small','정착 기술 · 실험 자리 반환')
+ if(e.summary)line('div','실험 규칙 · '+e.summary)
+ if(e.module&&e.program?.source){
+ line('small','세계 모듈 · '+e.program.labels.map((l,i)=>l+' '+(e.mem?.[i]??0)).join(' / '))
+ const code=document.createElement('pre');code.style.whiteSpace='pre-wrap';code.textContent=e.program.source;d.append(code)
+ }
+ line('small',e.note+(e.program?' · 실제 '+e.uses+'회 / 누적 +'+e.total:''))
+ if(e.state==='적용'){
+ const btn=document.createElement('button');btn.textContent='이 버전 철회'
+ btn.onclick=()=>{if(confirm('v'+e.id+'의 이후 효과를 중지할까요?'))labSet('retire',e.id).catch(fail)}
+ d.append(btn)
+ }
+ box.append(d)
+ }
+}
+function rank(e){return e.priority+Math.floor((latest.t-e.created)/48)}
+function renderLab(){
+ if(!latest)return
+ const s=latest,l=s.lab,used=k=>(s.usage[k]||[]).filter(t=>Date.now()-t<86400000).length
+ for(const [id,key] of Object.entries(labKeys))if(document.activeElement!==$(id))$(id).value=String(l[key]??s[key])
+ $('labStop').disabled=!l.mode
+ $('labTime').textContent=time(Math.max(0,s.t-1))+' · '+(s.paused?'세계 정지':!l.mode||!s.auto?'연구 정지':l.mode===1?'과제 발견만':'자동 연구')
+ $('labUsage').textContent='최근 24시간 · Codex '+used('Codex')+'회 · 개발 '+used('art')+'회 (자율 '+used('lab')+') · 웹 '+used('조회')+'/16'
+ const q=l.queue.filter(e=>e.state==='대기'),running=l.queue.filter(e=>e.state==='적용')
+ $('labNext').textContent='대기 '+q.length+' · 실험 '+running.filter(x=>!x.established).length+' · 정착 '+running.filter(x=>x.established).length+' · '+(s.artWaiting?'그림 개발 대기 · ':'')+(s.busy.includes('Codex')?'Codex 사용 중':s.usage.backoff>Date.now()?'오류 후 잠시 대기':'세계 자정에 과제 검토')
+ $('inquiries').replaceChildren()
+ for(const x of portion('inquiriesNav',[...s.inquiries].reverse(),8,renderLab)){
+ const item=document.createElement('p')
+ item.textContent=x.by+' · '+x.question+' · '+(x.done?'자료 확보':x.failed?'자료 미확인':'조회 대기')+' · '+x.topic
+ if(x.done){const link=document.createElement('a');link.href='https://ko.wikipedia.org/wiki/'+encodeURIComponent(x.topic.replaceAll(' ','_'));link.textContent=' 출처 ↗';link.rel='noreferrer';link.target='_blank';item.append(link);item.append(document.createElement('br'),document.createTextNode(x.extract))}
+ $('inquiries').append(item)
+ }
+ if(!s.inquiries.length)$('inquiries').textContent='아직 새 질문이 없습니다.'
+ const order=['개발 중','적용','대기','보류','철회','종료']
+ const rows=[...l.queue].sort((a,b)=>order.indexOf(a.state)-order.indexOf(b.state)||(a.state==='대기'?rank(b)-rank(a):b.id-a.id))
+ showExperiments($('experiments'),rows)
+ showExperiments($('labArchive'),archive)
+}
+async function loadLab(){if(loading)return;loading=true;try{latest=await stateView('lab');renderLab()}finally{loading=false}}
+async function labSet(key,n){await api('/set/'+key+'/'+n,{method:'POST',headers:{'X-Seed':'1'}});await loadLab()}
+async function older(){
+ const rows=await api('/logs?type=archive&before='+cursor)
+ pageIndex.labArchiveNav=Math.floor(archive.filter(e=>$('labFilter').value==='전체'||e.state===$('labFilter').value).length/10);archive.push(...rows.slice(0,40));cursor=rows[39]?.id||'';$('labOlder').hidden=rows.length<=40;renderLab()
+}
+if(isLab){
+ for(const [id,key] of Object.entries(labKeys))$(id).onchange=e=>{e.target.blur();labSet(key,e.target.value).catch(fail)}
+ $('labStop').onclick=()=>labSet('mode',0).catch(fail)
+ $('labFilter').onchange=()=>{pageIndex.experimentsNav=pageIndex.labArchiveNav=0;renderLab()}
+ $('labOlder').onclick=()=>older().catch(fail)
+ loadLab().catch(fail);older().catch(fail);setInterval(()=>{if(!document.hidden)loadLab().catch(fail)},5000)
+}
+
+if(!isLab){if(journal){showCommunity().catch(fail);if(location.hash==='#society')$('filter').value='society';if(location.hash==='#health')$('filter').value='health';if(location.hash==='#talk')$('filter').value='대화';if(location.hash==='#life')$('filter').value='추모';if(location.hash==='#altar')$('filter').value='제단';switchLog(['#prayers','#requests'].includes(location.hash),location.hash==='#requests').catch(fail)}else poll()
+setInterval(poll,journal?5000:3000)}
+if(!isLab){
+ const panel=$('letters'),input=$('letterText'),btn=$('letterSend'),out=$('lettersList'),status=$('letterStatus')
+ const filters=new Map()
+ let available=0
+ let cursor='',version=0,pending=false,sending=false,token='',last='',view=''
+ if(journal){$('report').prepend(panel);$('allLetters').hidden=true}
+ function controls(){for(const b of out.querySelectorAll("[data-letter-action]"))b.disabled=pending||sending;btn.disabled=!available||pending||sending||!input.value.trim();$('letterCount').textContent=input.value.length+' / 500'}
+ input.oninput=controls
+ function make(parent,tag,text){const el=document.createElement(tag);el.textContent=text;parent.append(el);return el}
+ async function refreshLetters(){
+ panel.hidden=journal&&location.hash!=='#letters'
+ if(panel.hidden||document.hidden)return
+ const n=++version
+ const data=await api('/logs?type=letters&before='+cursor)
+ if(n!==version)return
+ const delegates=data.delegates||[]
+ available=data.codex?delegates.length:0
+ pending=data.waiting;controls()
+ const key=JSON.stringify(data)+cursor
+ if(key===view)return
+ view=key
+ $('delegateCount').textContent='현재 편지 대표 '+delegates.length+'명 · 거주 마을 '+delegates.length+'곳'+(data.empty?' · 빈 마을 '+data.empty+'곳 제외':'')
+ function roster(){
+ const list=$('delegateList');list.replaceChildren()
+ for(const p of portion('delegateNav',delegates,8,roster)){
+ const line=make(list,'div','')
+ make(line,'b',p.village+' · '+p.name)
+ make(line,'small','　'+p.role+' · 주민 '+p.size+'명 · '+p.reason)
+ }
+ }
+ roster()
+ status.textContent=!data.codex?'편지 답변은 Codex를 켜야 사용할 수 있습니다.':!available?'편지를 받을 마을이 없습니다.':data.note||(pending?'마을별 답변을 기다리고 있습니다. 다른 화면으로 이동해도 됩니다.':'')
+ out.replaceChildren()
+ for(const row of data.rows.slice(0,journal?10:1)){
+ const card=make(out,'article','')
+ const answered=row.replies?.filter(Boolean).length||0
+ const progress=row.representatives?'마을 대표 답변 '+answered+' / '+row.people.length:'이전 전체 발송 · 수신 '+row.people.length+'명'
+ const state=row.status==='실패'&&answered?'일부 미응답':row.status
+ make(card,'small',time(row.t)+' · '+state+' · '+progress)
+ make(card,'blockquote',row.message)
+ const filter=row.representatives?make(card,'select',''):null
+ if(filter){
+ filter.setAttribute('aria-label','마을별 답변 선택')
+ filter.add(new Option('모든 마을',''))
+ row.people.forEach((p,i)=>filter.add(new Option(p.village+' · '+p.name,i)))
+ filter.value=filters.get(row.id)??''
+ filter.onchange=()=>{filters.set(row.id,filter.value);pageIndex[replyNav.id]=0;replies()}
+ }
+ const replyNav=make(card,'div',''),replyBox=make(card,'div','')
+ replyNav.id='replyPage'+row.id
+ function replies(){
+ replyBox.replaceChildren()
+ for(const [i,p] of portion(replyNav.id,Array.from(row.people.entries()).filter(([i])=>!filter||!filter.value||String(i)===filter.value),6,replies)){
+ const box=make(replyBox,'div','');box.className='entry'
+ make(box,'b',p.village+' · '+(row.representatives?'대표 ':'')+p.name)
+ make(box,'small',p.role+(row.representatives?' · 발송 당시 '+p.size+'명 · '+p.reason:''))
+ if(row.replies?.[i])make(box,'div',row.replies[i])
+ else if(row.representatives)make(box,'small',row.replies?.[i]===false?'답변을 받지 못했습니다.':row.status==='중단'?'답변 중단':'답변 대기 중')
+ const x=row.trace?.[i]
+ if(x){
+ make(box,'div','마음속 생각 · '+x.thought)
+ make(box,'small',(x.initial===x.stance?'':x.initial+' → ')+x.stance+(x.plan&&x.stance!=='거절'?' · 고려한 행동은 '+x.plan:'')+' · '+(x.done||'관찰 중')+' · 행동 변화 '+(x.uses||0)+'회')
+ for(const ev of x.events)make(box,'small',time(ev.t)+' · '+ev.msg)
+ }
+ }
+ }
+ replies()
+ if(row.finished!=null)make(card,'small','답변 도착 · '+time(row.finished))
+ if(['실패','중단'].includes(row.status)){
+ const retry=make(card,'button',row.representatives?'미응답 대표에게만 다시 요청':'현재 대표에게 보낼 편지로 복사')
+ retry.dataset.letterAction="true";retry.disabled=pending||sending
+ retry.onclick=()=>{
+ if(row.representatives)return postLetter({retry:row.id})
+ if(input.value.trim()&&!confirm('작성 중인 내용을 이 편지로 바꿀까요?'))return
+ input.value=row.message;token='';controls();input.focus();input.scrollIntoView({block:'center'})
+ }
+ }
+ }
+ $('letterMore').hidden=!journal||data.rows.length<=10
+ $('letterFirst').hidden=!cursor
+ $('letterMore').onclick=()=>{cursor=data.rows[9].id;refreshLetters().catch(problem)}
+ }
+ function problem(){status.textContent='편지 연결을 확인해 주세요. 전송 결과는 전체 대화에서 확인할 수 있습니다.';view=''}
+ async function postLetter(body){
+ if(sending||pending)return
+ sending=true;controls()
+ try{
+ const r=await fetch('/letters',{method:'POST',headers:{'Content-Type':'application/json','X-Seed':'1'},body:JSON.stringify(body)})
+ if(!r.ok)throw Error()
+ if(body.message&&input.value===body.message){input.value='';token=''}
+ cursor='';view='';await refreshLetters()
+ }catch{problem()}finally{sending=false;controls()}
+ }
+ btn.onclick=()=>{
+ if(!token||last!==input.value){last=input.value;token=crypto.randomUUID()}
+ postLetter({message:input.value,nonce:token})
+ }
+ $('letterFirst').onclick=()=>{cursor='';refreshLetters().catch(problem)}
+ function openLetters(){refreshLetters().catch(problem)}
+ controls();openLetters();addEventListener('hashchange',openLetters);setInterval(openLetters,3000)
+}
+if(journal){
+ const panel=$('directives'),kind=$('dKind'),who=$('dTarget'),act=$('dAct'),effect=$('dEffect'),input=$('dText'),btn=$('dSend'),result=$('dResult')
+ let cursor='',stamp='',seqD=0,token='',previous='',posting=false
+ const label=el=>el.selectedOptions[0]?.textContent||''
+ const add=(parent,tag,text)=>{const x=document.createElement(tag);x.textContent=text;parent.append(x);return x}
+ function preview(){
+ const mem=kind.value==='memory'
+ $('dWho').hidden=$('dWhich').hidden=!mem;$('dWhat').hidden=mem
+ $('dHelp').textContent=mem?'수신한 주민은 운영자가 철회하거나 해당 주민의 생애가 끝날 때까지 기억합니다. 제단 답변과 회의에 참고합니다. 성인은 매일 10시에 최신 우선 행동을 시도합니다. 생존과 요양이 우선입니다.':'Codex가 식량·식수·목재 중 한 가지를 써서 목표 수치를 높이는 코드를 만듭니다. 격리 시험과 교차 검증을 통과하면 자동 적용합니다. 사용되지 않은 기간만으로 종료하지 않습니다. 서버 권한이나 인증은 변경할 수 없습니다.'
+ input.placeholder=mem?'예) 가뭄이 지나도 이웃을 위한 물을 남겨 두자.':'예) 식수가 12 미만일 때 목재로 이슬을 모아 물을 보충하세요.'
+ $('dPreview').textContent=(mem?label(who)+' · '+label(act):'세계 전체 · '+label(effect)+' 개선')+' · '+input.value.length+' / 500'
+ btn.textContent=mem?'주민에게 바로 적용':'코드 개발 및 검증 후 적용'
+ btn.disabled=posting||!input.value.trim()||(mem&&!who.value)
+ }
+ for(const el of [kind,who,act,effect,input])el.oninput=preview
+ async function loadD(){
+ panel.hidden=location.hash!=='#directives'
+ if(panel.hidden||document.hidden)return
+ const ticket=++seqD
+ const data=await api('/logs?type=directives&before='+cursor)
+ if(ticket!==seqD)return
+ const key=JSON.stringify(data)+cursor
+ if(key===stamp)return
+ stamp=key
+ const selected=who.value
+ const options=data.people.map(p=>new Option(p.name+' · '+p.role+' #'+p.uid,p.uid))
+ if([...who.options].map(x=>x.value).join()!==['0',...options.map(o=>o.value)].join()){
+ who.replaceChildren(new Option('현재 주민 전체','0'),...options);who.value=selected
+ if(!who.value)result.textContent='선택한 주민이 떠났습니다. 수신자를 다시 선택하세요.'
+ }
+ preview()
+ const rows=$('dRows');rows.replaceChildren()
+ if(data.paused||!data.auto||!data.enabled)add(rows,'p','세계 진행·자율성·자동 개발·모듈이 모두 켜지면 대기 중인 개발을 시작합니다.')
+ if(!data.rows.length)add(rows,'small','아직 적용 기록이 없습니다.')
+ for(const d of data.rows.slice(0,10)){
+ const a=add(rows,'article','')
+ add(a,'b','#'+d.id+' · '+(d.version?'시스템 v'+d.version:'주민 기억')+' · '+d.state)
+ add(a,'small','  '+time(d.t))
+ add(a,'blockquote',d.text)
+ if(d.names)add(a,'div',d.names.join(', ')+' · '+[...act.options].find(o=>+o.value===d.act).text+' · 현재 '+d.active+'명 · 현재 주민 실행 '+d.uses+'회')
+ else{
+ add(a,'div',[...effect.options].find(o=>o.value===d.effect).text+' · '+(d.title||'개발 요청')+' · 발동 '+d.uses+'회')
+ for(const text of [d.summary,d.note,d.file])if(text)add(a,'p',text)
+ if(d.source){const details=add(a,'details','');add(details,'summary','생성 규칙 보기');add(details,'pre',d.source)}
+ }
+ if(['적용','대기'].includes(d.state)){
+ const undo=add(a,'button',d.state==='대기'?'요청 취소':'철회')
+ undo.onclick=()=>{if(confirm('이후의 영향만 중단합니다. 이미 발생한 결과와 기록은 남습니다.'))submitD({revoke:d.id})}
+ }
+ }
+ $('dMore').hidden=data.rows.length<=10;$('dFirst').hidden=!cursor
+ $('dMore').onclick=()=>{cursor=data.rows[9].id;reloadD()}
+ }
+ function reloadD(){loadD().catch(()=>{result.textContent='기록을 불러오지 못했습니다.'})}
+ $('dFirst').onclick=()=>{cursor='';reloadD()}
+ async function submitD(body){
+ if(posting)return
+ posting=true;preview()
+ try{
+ const r=await fetch('/directives',{method:'POST',headers:{'Content-Type':'application/json','X-Seed':'1'},body:JSON.stringify(body)})
+ const v=await r.json()
+ if(!r.ok){result.textContent=v.error||'적용 실패';return}
+ if(body.text){input.value='';token=''}
+ result.textContent=body.revoke?'철회했습니다.':body.kind==='system'?'개발 대기열에 등록했습니다.':'주민 기억에 반영했습니다.'
+ cursor='';stamp='';reloadD()
+ }catch{result.textContent='연결을 확인하고 적용 기록을 확인하세요.'}finally{posting=false;preview()}
+ }
+ btn.onclick=()=>{
+ const body={kind:kind.value,text:input.value.trim(),...kind.value==='memory'?{target:+who.value,act:+act.value}:{effect:effect.value}}
+ const signature=JSON.stringify(body)
+ if(!token||signature!==previous){previous=signature;token=crypto.randomUUID()}
+ submitD({...body,nonce:token})
+ }
+ preview();reloadD();addEventListener('hashchange',reloadD);setInterval(reloadD,2500)
+}
+</script></html>

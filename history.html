@@ -1,0 +1,221 @@
+<!doctype html><html lang=ko><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>세대와 역사 · 여울 5</title>
+<style>
+body{background:#f3f3e9;margin:0 auto;max-width:1080px;padding:24px;color:#183e36;font:16px/1.65 system-ui;word-break:keep-all}nav,section,.row{display:flex;gap:15px;flex-wrap:wrap;align-items:center}a{color:#225d52}header{padding:26px;background:#163f39;color:#fff8de;border-radius:16px;margin:24px 0}button,input,select{font:inherit;border:0;padding:8px 13px;border-radius:6px;max-width:100%;box-sizing:border-box}button{background:#f6cc7a;cursor:pointer}button:disabled{opacity:.5}input{width:150px}article,details{padding:15px 20px;border-radius:12px;background:white;margin:10px 0}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));align-items:stretch}b{display:block;font-size:18px}small{color:#986532}header small{color:#e7dccc}p{margin:7px 0}summary{cursor:pointer;font-weight:700}canvas{width:100%;max-height:260px;object-fit:contain;image-rendering:pixelated;background:#203e36}h1{margin:6px 0}aside{border-left:3px solid #b68847;margin:5px 0;padding-left:14px}pre{white-space:pre-wrap;font:14px monospace;overflow-wrap:anywhere}
+[hidden]{display:none!important}#worlds{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:24px}#worlds a{background:#fff;padding:16px;text-decoration:none;border-radius:14px;border:2px solid transparent}#worlds a[aria-current=true]{border-color:#27715c;background:#e2efdf}#worlds small{display:block}
+#events{max-height:360px;overflow:auto}#gallery{max-width:650px;margin:20px auto;text-align:center}#card{width:100%;max-width:480px;aspect-ratio:4/5;object-fit:contain;display:block;margin:auto;touch-action:pan-y pinch-zoom;border-radius:10px}#controls,#dots{display:flex;align-items:center;justify-content:center;gap:8px;margin:12px 0}#dots{gap:0}#dots button{background:transparent;padding:8px}#dots button:after{content:'';display:block;border-radius:10px;background:#b9c7c1;width:10px;height:10px}#dots button[aria-pressed=true]:after{background:#165947;width:18px}#counter{min-width:78px}#controls button{background:#19483e;color:white}#storage a{display:inline-block;padding:6px 12px;background:#edf3df;margin:4px;border-radius:8px}@media(max-width:520px){body{padding:14px}header{padding:16px}h1{font-size:24px}#worlds a{padding:10px}#dots button{padding:6px}}
+#kin{padding:16px}#kin .row{gap:9px;margin:10px 0;justify-content:space-between}#kin select{border:1px solid #c2d5ce;max-width:100%;white-space:nowrap;text-overflow:ellipsis}#kin label{display:grid;gap:4px;min-width:0;font-size:14px;color:#3a6558;flex:1 1 220px}#kin button{font-size:15px}#kin .zoom{display:flex;align-items:center;gap:7px}#factor{min-width:48px;text-align:center}#pedigree{overflow:auto;max-height:470px;background:radial-gradient(#d5e2da 1px,transparent 1px) 0 0/18px 18px,#f5f8f4;cursor:grab;border:1px solid #d8e3db;border-radius:12px}#pedigree:active{cursor:grabbing}#sheet{position:relative;overflow:hidden;margin:auto}#stage{position:absolute;transform-origin:top left}#kin .relative{position:absolute;width:130px;height:86px;text-align:center;background:white;border:1px solid #a0bdb2;box-shadow:0 2px 5px #143b3020;border-radius:12px;color:#294e42;padding:5px;font:13px/1.35 system-ui}#kin .relative strong{display:block;font-size:18px;margin:3px 0}#kin .relative.direct{border:2px solid #cc712b;color:#824311;background:#fff5df}#kin .relative[aria-pressed=true]{background:#174e42;color:white;border-color:#174e42}#kin .relative:hover,#kin .relative:focus-visible{outline:3px solid #428675}#kinSummary{font-size:14px}#kin .zoom button{padding:6px 11px}#kin .zoom button:not(:last-child){background:#edf3ed}#family button{margin:3px}
+#gallery{scroll-margin-top:18px}#gallery a{display:inline-block;padding:9px 14px;margin:6px 4px;border-radius:9px;background:#ecf3ee;text-decoration:none}#gallery #bundle{background:#174c40;color:#fff}#jumpCards{margin:0 0 14px;font-weight:650}#dots button{min-height:36px}#dots button:after{margin:auto}#card{background:#f4f1e7}
+@media(max-width:600px){#worlds{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}#worlds small{font-size:12px}#gallery{padding:10px}#controls button{padding:8px}#dots{flex-wrap:wrap}#dots button{padding:6px}}
+</style>
+<nav><b>◈ 여울 5</b><a href="/">관찰</a><a href="/book">지침서</a><a href="/reports">일지</a><a href="/research">연구</a></nav>
+<header><small id=subtitle>세대와 역사　 /　 하루 단위 저장본</small><h1 id=title></h1><p id=total></p><button id=jumpCards hidden>카드뉴스 보기 ↓</button><div id=timeline class=row><label>경과 일수 <input id=day type=number min=0 value=0></label><button id=back>다시보기</button><button id=live>최신 상태</button><button id=fork disabled>평행세계 만들기</button></div><p id=hint></p><small id=guide>48일이 1년입니다. 분기는 본세계 정지 중에만 가능하며 별도 폴더에 정지 상태로 보관됩니다.</small></header>
+<h2>주민과 가계도</h2><article id=kin><div class=row><label>연결된 가족<select id=clan></select></label><label>전체 주민에서 찾기<select id=who></select></label></div>
+<div id=pedigree tabindex=0 role=region aria-label="가계도 · 주민을 눌러 직계 가족 보기"><div id=sheet><div id=stage></div></div></div>
+<div class=row><small>🟩 선택한 주민　 🟧 직계 가족</small><div class=zoom><button id=minus aria-label="축소">−</button><span id=factor></span><button id=plus aria-label="확대">＋</button><button id=fit>폭 맞춤</button></div></div><p id=kinSummary></p></article><div id=family></div><details><summary>모든 주민의 계보</summary><div id=tree></div></details>
+<h2>마을과 생활 여건</h2><section id=places></section><details><summary>당시의 탐험 지도</summary><canvas id=map></canvas></details>
+<h2>세대 변화와 사망 원인</h2><article id=causes></article>
+<h2>주민의 제안과 선택</h2><div id=ideas></div>
+<h2>연대표</h2><div id=events></div>
+<h2>세계 보관함</h2><article id=storage></article>
+<article id=gallery hidden tabindex=0 aria-roledescription="캐러셀" aria-label="문명 카드뉴스"><h2 id=galleryTitle></h2>
+<img id=card draggable=false><div id=controls><button id=prev>← 이전</button><b id=counter aria-live=polite></b><button id=next>다음 →</button></div><div id=dots></div><a id=original target=_blank rel=noopener>현재 카드 원본 열기 ↗</a></article>
+<script>
+const el=k=>document.getElementById(k),stamp=t=>Math.floor(t/1152)+'년 '+Math.floor(t%1152/24)+'일 '+t%24+'시'
+function add(box,tag,text){const n=document.createElement(tag);n.textContent=text;box.append(n);return n}
+const clear=k=>{el(k).replaceChildren();return el(k)}
+let viewed,seq=0
+function genealogy(people,select){
+ const named=new Map(people.map(p=>[p.name,p]))
+ const up=new Map(),down=new Map(people.map(p=>[p,[]]))
+ for(const p of people){
+  const parents=(p.parents||[]).map(n=>named.get(n)).filter(Boolean)
+  up.set(p,parents)
+  for(const q of parents)down.get(q).push(p)
+ }
+ const seen=new Set(),groups=[],single=[]
+ for(const p of people){
+  if(seen.has(p))continue
+  const group=[p];seen.add(p)
+  for(const q of group)for(const x of [...up.get(q),...down.get(q)])if(!seen.has(x)){seen.add(x);group.push(x)}
+  if(group.length>1)groups.push(group);else single.push(p)
+ }
+ if(single.length)groups.push(single)
+ const groupOf=new Map(),picker=clear('clan'),frame=el('pedigree')
+ groups.forEach((g,i)=>{
+  g.forEach(p=>groupOf.set(p,i))
+  const roots=g.filter(p=>!up.get(p).length)
+  const name=g===single?'부모·자녀 연결 기록 없음':roots.slice(0,3).map(x=>x.name).join(' · ')+(roots.length>3?' 외':'')+' 계보'
+  add(picker,'option',name+' ('+g.length+'명)').value=i
+ })
+ function choose(p,center){el('who').value=p.uid;select(center)}
+ picker.onchange=()=>choose(groups[+picker.value][0],true)
+ let scale=1,active,focus,layout,zoom
+ function paint(p,center=true){
+  const id=groupOf.get(p),group=groups[id],changed=id!==active
+  active=id;focus=p;picker.value=id
+  const direct=new Set([p])
+  for(const edges of [up,down]){
+   const todo=new Set([p])
+   for(const node of todo)for(const other of edges.get(node)){direct.add(other);todo.add(other)}
+  }
+  const rows=new Map()
+  const isolated=group===single
+  group.forEach((q,i)=>{
+   const row=isolated?Math.floor(i/Math.max(2,Math.floor((frame.clientWidth-24)/148))):q.generation-1
+   if(!rows.has(row))rows.set(row,[])
+   rows.get(row).push(q)
+  })
+  const width=Math.max(...Array.from(rows.values(),r=>r.length))*148+20
+  const height=(Math.max(...rows.keys())+1)*158-30
+  const xy=new Map()
+  for(const [row,nodes] of [...rows].sort((a,b)=>a[0]-b[0])){
+   const mid=q=>up.get(q).reduce((a,b)=>a+(xy.get(b)?.x||0),0)/Math.max(1,up.get(q).length)
+   nodes.sort((a,b)=>mid(a)-mid(b)||a.uid-b.uid)
+   nodes.forEach((q,i)=>xy.set(q,{x:(width-nodes.length*148)/2+74+i*148,y:20+158*row}))
+  }
+  const stage=clear('stage')
+  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg')
+  svg.setAttribute('width',width);svg.setAttribute('height',height);svg.setAttribute('aria-hidden','true');stage.append(svg)
+  const lines=[]
+  for(const q of group){
+   const {x,y}=xy.get(q)
+   for(const parent of up.get(q)){
+    const a=xy.get(parent),start=a.y+86
+    const path=document.createElementNS(svg.namespaceURI,'path')
+    const hot=direct.has(q)&&direct.has(parent)
+    const rail=start+24+(parent.uid%4)*5
+    const d=y-start<90?'M'+a.x+' '+start+' V'+rail+' H'+x+' V'+y:
+      'M'+a.x+' '+start+' V'+rail+' H'+(a.x+73)+' V'+(y-22)+' H'+x+' V'+y
+    path.setAttribute('d',d);path.setAttribute('fill','none');path.setAttribute('stroke',hot?'#cc712b':'#96b3ad')
+    path.setAttribute('stroke-width',hot?3.4:1.8);path.setAttribute('stroke-linejoin','round')
+    if(hot)lines.push(path);else svg.append(path)
+   }
+   const btn=add(stage,'button','')
+   btn.className='relative'+(direct.has(q)?' direct':'')
+   btn.setAttribute('aria-pressed',q===p)
+   btn.style.left=x-65+'px';btn.style.top=y+'px'
+   add(btn,'span',q.generation+'세대 · '+(q.died?'별세':'생존'))
+   add(btn,'strong',q.name)
+   add(btn,'span',q.age+'세 · '+q.role)
+   btn.onclick=()=>choose(q,false)
+  }
+  svg.append(...lines)
+  const wrap=el('sheet')
+  layout=()=>{
+   stage.style.width=width+'px';stage.style.height=height+'px'
+   stage.style.transform='scale('+scale+')'
+   wrap.style.width=Math.ceil(width*scale)+'px';wrap.style.height=Math.ceil(height*scale)+'px'
+   el('factor').textContent=Math.round(scale*100)+'%'
+  }
+  zoom=(value,recenter=true)=>{
+   scale=Math.max(.52,Math.min(1.8,value));layout()
+   if(recenter){
+    frame.scrollLeft=xy.get(focus).x*scale-frame.clientWidth/2
+    frame.scrollTop=(xy.get(focus).y+43)*scale-frame.clientHeight/2
+   }
+  }
+  const fit=Math.min(1,(frame.clientWidth-6)/width)
+  zoom(changed?Math.max(.82,fit):scale,center||changed)
+  el('fit').onclick=()=>zoom(fit)
+  el('kinSummary').textContent=isolated?'이 주민들의 부모·자녀 연결은 아직 기록되지 않았습니다.':
+   p.name+' 기준 직계 '+(direct.size-1)+'명 · 부모에서 자녀 방향으로 이어집니다.'
+ }
+ el('plus').onclick=()=>zoom(scale+.18);el('minus').onclick=()=>zoom(scale-.18)
+ let drag
+ frame.onpointerdown=e=>{if(e.pointerType==='mouse'&&e.button===0&&!e.target.closest('button')){drag=[e.clientX,e.clientY,frame.scrollLeft,frame.scrollTop];frame.setPointerCapture(e.pointerId)}}
+ frame.onpointermove=e=>{if(drag){frame.scrollLeft=drag[2]+drag[0]-e.clientX;frame.scrollTop=drag[3]+drag[1]-e.clientY}}
+ frame.onpointerup=frame.onpointercancel=()=>drag=null
+ return paint
+}
+
+el('jumpCards').onclick=()=>{el('gallery').focus({preventScroll:true});el('gallery').scrollIntoView({block:'start'})}
+function gallery(artifacts){
+ const files=artifacts.filter(x=>x.endsWith('.png')).sort().map(x=>'/output/'+x)
+ const box=el('gallery'),pic=el('card')
+ el('jumpCards').hidden=box.hidden=!files.length
+ el('jumpCards').textContent='카드뉴스 '+files.length+'장 보기 ↓'
+ if(!files.length)return
+ const name='여울 5'
+ let pos=0,start=null
+ const dots=clear('dots')
+ function move(i){
+ pos=(i+files.length)%files.length
+ pic.src=el('original').href=files[pos]
+ pic.alt=name+' 카드뉴스 '+(pos+1)+'장 · '+'최종 기록'
+ el('counter').textContent=(pos+1)+' / '+files.length
+ Array.from(dots.children).forEach((x,j)=>x.setAttribute('aria-pressed',j===pos))
+ }
+ files.forEach((_,i)=>{const b=add(dots,'button','');b.setAttribute('aria-label',(i+1)+'장 보기');b.onclick=()=>move(i)})
+ el('next').onclick=()=>move(pos+1);el('prev').onclick=()=>move(pos-1)
+ box.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();move(pos+(e.key==='ArrowLeft'?-1:1))}}
+ pic.onpointerdown=e=>{start=e.clientX;pic.setPointerCapture(e.pointerId)}
+ pic.onpointercancel=()=>start=null
+ pic.onpointerup=e=>{if(start!==null&&Math.abs(start-e.clientX)>42)move(pos+(start>e.clientX?1:-1));start=null}
+ move(0)
+}
+async function show(d){
+ const token=++seq
+ const r=await fetch('/past'+(d===undefined?'':'?day='+d))
+ if(!r.ok){el('hint').textContent='저장된 날짜를 선택해 주세요.';return}
+ const {a,min,max,events,branches,artifacts}=await r.json()
+ if(token!==seq)return
+ el('subtitle').textContent='세대와 역사 · 하루 단위 저장본'
+ viewed=Math.floor(a.t/24)
+ el('title').textContent=(a.branch?'평행세계 · ':'여울 5 · ')+stamp(a.t)
+ el('total').textContent='생존 '+a.people.length+'명 · 출생 '+a.future.births+'명 · 사망 '+a.life.graves.length+'명'+' · 최고 인구 '+a.future.peak+'명'
+ Object.assign(el('day'),{max,min,value:viewed})
+ el('hint').textContent='저장 범위 '+min+'~'+max+'일 · '+(d===undefined?'현재':'과거 시점')+' · '+a.weather
+ el('fork').disabled=!!a.branch||!a.people.length||max===0
+ const persons=[...a.people,...a.life.graves].sort((x,y)=>x.uid-y.uid),byName=new Map(persons.map(x=>[x.name,x])),byId=new Map(persons.map(x=>[x.uid,x]))
+ clear('who');clear('tree')
+ for(const p of persons){
+ add(el('who'),'option',p.name+' · '+p.age+'세'+(p.died?' †':'')).value=p.uid
+ add(el('tree'),'p',p.generation+'세대　'+p.name+' ← '+(p.parents?.join(' · ')||(p.arrival?'이주민':'첫 정착민')))
+ }
+ const drawTree=genealogy(persons,select)
+ function select(center=true){
+ const p=byId.get(+el('who').value),box=add(clear('family'),'article','')
+ if(!p)return
+ drawTree(p,center)
+ add(box,'b',p.name+' · '+p.role+(p.value?' · '+p.value+' 중시':'')+' · '+p.generation+'세대')
+ add(box,'p',p.died?stamp(p.died)+' 별세 · '+p.cause:(p.dream||'첫 선택 전')+' · '+(p.union||'독신')+' '+(byId.get(p.partner)?.name||'')+(p.pregnancy?' · 출산 예정 '+stamp(p.pregnancy.due):''))
+ for(const [key,arr] of [['부모',p.parents||[]],['자녀',persons.filter(q=>q.parents?.includes(p.name)).map(x=>x.name)]]){
+ const row=add(box,'p',key+'　')
+ for(const n of arr)add(row,'button',n).onclick=()=>{el('who').value=byName.get(n).uid;select()}
+ if(!arr.length)add(row,'span','—')
+ }
+ if(p.age>=18&&p.interest!=null)add(box,'p','교류 관심 '+Math.round(p.interest*100)+'점 · 양육 의향 '+Math.round(p.desire*100)+'점 · '+(p.partner?(p.willing?'자녀 계획에 동의':'현재는 보류'):'동거 전'))
+ if(p.age>=18&&p.interest!=null)add(box,'small','점수는 선택에 영향을 주는 지표입니다. 동거에 필요한 고정 기준점은 없습니다.')
+ add(box,'small','최근 가족 계획 사유 · '+(p.reason||'없음')+' / 수업 '+(p.lessons||0)+'회 / 돌봄 '+(p.care||0)+'회 / 화폐 '+p.coins)
+ for(const m of p.memory.slice(0,3))add(box,'aside',m.msg)
+ }
+ el('who').onchange=()=>select();select()
+ clear('places')
+ for(const g of a.society.towns){
+ const box=add(el('places'),'article','')
+ add(box,'b',g.name+' · '+a.people.filter(p=>p.home===g.tile).length+'명')
+ add(box,'p','식량 · 물 · 목재　'+(g.stock||a.stock).join(' / '))
+ if(g.forecast)add(box,'p','미성년 '+g.forecast.youth+'명 · 18~54세 '+g.forecast.working+'명 · '+(g.forecast.risk?'세대 단절 우려':'관찰 중'))
+ if(g.night)add(box,'p','추가 비축 식량 · 물　'+g.night.join(' / '))
+ add(box,'small',(g.buildings||[]).map(x=>x.kind).join(' · ')||'주민 시설 없음')
+ }
+ const c=el('map'),ctx=c.getContext('2d'),tiles=a.atlas.tiles
+ const R=tiles.reduce((v,t)=>Math.max(v,Math.abs(t.x),Math.abs(t.y)),1)
+ c.width=c.height=2*R+1
+ for(const t of tiles){ctx.fillStyle=t.camp?'#ffb34e':['#b7d982','#80c8d1','#ae9479'][t.kind];ctx.fillRect(t.x+R,t.y+R,1,1)}
+ const f=a.future,fmt=obj=>Object.entries(obj).map(([k,v])=>k+' '+v+'회').join(' · ')||'없음'
+ add(clear('causes'),'p','사망 기록　'+fmt(f.losses))
+ if(f.watch)add(el('causes'),'p','세대 전망 · '+(f.watch.warning||'경보 없음')+' / 임신 '+f.watch.expect+'명 · 미성년 '+f.watch.young+'명')
+ add(el('causes'),'p','가족 계획 보류 관측　'+fmt(f.blocks))
+ add(el('causes'),'small','보류 건수에는 같은 사유가 반복될 수 있습니다. 여울 5에서는 의사 변경과 준비 중단을 구분해 기록합니다.')
+ clear('ideas');for(const i of f.ideas)add(el('ideas'),'p',stamp(i.t)+' · '+i.by+' / '+i.reason+' → '+i.kind+' · '+i.yes+'/'+i.n+'표 · '+i.status)
+ if(!f.ideas.length)el('ideas').textContent='제안이 아직 없습니다.'
+ clear('events');for(const e of events)add(el('events'),'aside',stamp(e.t)+'　'+e.k+' · '+(e.k==='덧글'?JSON.parse(e.msg).text:e.msg))
+ clear('storage')
+ gallery(artifacts)
+ for(const name of branches)add(el('storage'),'p','branches/'+name+'/open.command')
+ if(artifacts.includes('final.pdf'))add(el('storage'),'a','자동 생성 보고서 PDF').href='/output/final.pdf'
+}
+el('fork').onclick=async()=>{const r=await fetch('/branch/'+viewed,{method:'POST',headers:{'X-Seed':'1'}});el('hint').textContent=r.ok?'분기 저장 완료 · '+(await r.json()).dir+'/open.command':'정지 후 생존자가 있는 날짜를 선택해 주세요.'}
+window.onhashchange=()=>show();el('back').onclick=()=>show(+el('day').value);el('live').onclick=()=>show();show()
+</script></html>
